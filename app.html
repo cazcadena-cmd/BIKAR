@@ -919,6 +919,25 @@
       background:rgba(71,133,168,.10);border:1px solid rgba(71,133,168,.30);font-size:.68rem;line-height:1.4;text-align:left}
     .envio-resumen svg{width:15px;height:15px;flex-shrink:0;color:var(--primary-color);margin-top:1px}
     .envio-resumen b{display:block;color:var(--primary-color);font-size:.7rem}
+    /* ============================================================
+       BIKAR · MENÚ DE PERFIL: fondo opacado con blur detrás del menú
+       ============================================================ */
+    #backdrop-menu-perfil{position:fixed;inset:0;z-index:3040;background:rgba(8,18,28,.45);-webkit-backdrop-filter:blur(7px) saturate(120%);backdrop-filter:blur(7px) saturate(120%);opacity:0;pointer-events:none;transition:opacity .28s ease}
+    #backdrop-menu-perfil.visible{opacity:1;pointer-events:auto}
+    body.menu-perfil-abierto .perfil-superior{z-index:3200}
+    /* ============================================================
+       BIKAR · BILLETERA BIKAR (Mercado Pago) · recargas y movimientos
+       ============================================================ */
+    #metodo-pago-pasajero .metodo-pago-btn{font-size:.68rem;line-height:1.2;text-align:center;padding:8px 4px}
+    #metodo-pago-pasajero .metodo-pago-btn small{font-size:.54rem}
+    .recarga-saldo-actual{margin:0 0 10px;font-size:.74rem;font-weight:700;color:var(--muted-text)}
+    .recarga-saldo-actual b{color:var(--primary-color)}
+    .recarga-montos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+    .recarga-monto{padding:11px 6px;border-radius:12px;border:1.5px solid var(--field-border);background:var(--glass-bg-strong);color:var(--text-color);font-size:.8rem;font-weight:800;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+    .recarga-monto:hover{border-color:var(--primary-color)}
+    .recarga-monto.sel{border-color:var(--primary-color);background:rgba(71,133,168,.16);box-shadow:0 0 0 3px rgba(71,133,168,.15)}
+    #wallet-movimientos .pago-fila-valor{font-size:.78rem}
+    .wallet-item-estado.ok{background:rgba(71,133,168,.16);border-color:rgba(71,133,168,.5);color:var(--primary-color)}
   </style>
   <script>
     (function(){
@@ -978,6 +997,7 @@
       <span class="mi-txt">Cerrar sesión</span>
     </button>
   </nav>
+  <div id="backdrop-menu-perfil"></div>
   <button id="btn-theme-toggle" class="btn-theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
     <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg id="icon-sun" class="oculto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -1113,6 +1133,7 @@
         <div class="metodo-pago-opciones">
           <button type="button" class="metodo-pago-btn" data-metodo="efectivo">💵 Efectivo<small id="mp-efectivo-sub"></small></button>
           <button type="button" class="metodo-pago-btn" data-metodo="billetera">📱 Billetera digital<small id="mp-billetera-sub"></small></button>
+          <button type="button" class="metodo-pago-btn" data-metodo="bikar">💳 Billetera BIKAR<small id="mp-bikar-sub"></small></button>
         </div>
         <p class="metodo-pago-info" id="metodo-pago-info"></p>
       </div>
@@ -1348,14 +1369,13 @@
       <span class="modal-kicker">BIKAR · Finanzas</span>
       <h2 class="modal-titulo" id="billetera-bikar-titulo">Mi Billetera BIKAR</h2>
       <div class="modal-bikar-scroll" style="flex:1;min-height:0">
-
         <div class="wallet-card">
           <div class="wallet-card-top">
             <span class="wallet-brand">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 9h-5a3 3 0 0 0 0 6h5V9z"/></svg>
               BIKAR Wallet
             </span>
-            <span class="wallet-demo">Demostración</span>
+            <span class="wallet-demo">Mercado Pago</span>
           </div>
           <span class="wallet-label">Saldo disponible</span>
           <div class="wallet-saldo" id="wallet-saldo">S/ 0.00<small>PEN</small></div>
@@ -1364,12 +1384,11 @@
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Protegida</span>
           </div>
         </div>
-
         <div class="wallet-acciones">
           <button type="button" class="wallet-btn" data-wallet="recargar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Recargar saldo
-            <small>Próximamente</small>
+            <small>Mercado Pago</small>
           </button>
           <button type="button" class="wallet-btn" data-wallet="comisiones">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
@@ -1377,14 +1396,13 @@
             <small>Próximamente</small>
           </button>
         </div>
-
-        <div class="wallet-seccion">Cómo funcionará</div>
+        <div class="wallet-seccion">Cómo funciona</div>
         <div class="wallet-lista">
           <div class="wallet-item">
             <span class="wallet-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
             <div class="wallet-item-txt">
-              <span class="wallet-item-tit">Recargas seguras</span>
-              <span class="wallet-item-sub">Con tarjeta, Yape o banca móvil a través de una pasarela certificada PCI DSS. BIKAR nunca guarda los datos de tu tarjeta.</span>
+              <span class="wallet-item-tit">Recargas seguras con Mercado Pago</span>
+              <span class="wallet-item-sub">Paga con tarjeta, Yape o tu saldo de Mercado Pago en su pasarela certificada. El saldo se acredita solo cuando Mercado Pago confirma el pago. BIKAR nunca guarda los datos de tu tarjeta.</span>
             </div>
           </div>
           <div class="wallet-item">
@@ -1409,42 +1427,37 @@
             </div>
           </div>
         </div>
-
-        <div class="wallet-seccion">Estado de la integración</div>
+        <div class="wallet-seccion">Integración con Mercado Pago</div>
         <div class="wallet-lista">
           <div class="wallet-item">
             <span class="wallet-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-            <div class="wallet-item-txt"><span class="wallet-item-tit">Cuenta de comercio</span><span class="wallet-item-sub">Aprobación de la pasarela y validación de RUC / DNI.</span></div>
-            <span class="wallet-item-estado">Pendiente</span>
+            <div class="wallet-item-txt"><span class="wallet-item-tit">Pasarela Mercado Pago</span><span class="wallet-item-sub">Credencial MP_ACCESS_TOKEN guardada como secreto en Supabase.</span></div>
+            <span class="wallet-item-estado ok">Activo</span>
           </div>
           <div class="wallet-item">
             <span class="wallet-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2"/><path d="M12.5 8.5 5 16v3h3l7.5-7.5"/><path d="M16 4 20 8"/></svg></span>
-            <div class="wallet-item-txt"><span class="wallet-item-tit">Llaves y webhooks</span><span class="wallet-item-sub">Credenciales seguras en el servidor y confirmación firmada de cada pago.</span></div>
-            <span class="wallet-item-estado">Pendiente</span>
+            <div class="wallet-item-txt"><span class="wallet-item-tit">Función create-mp-preference</span><span class="wallet-item-sub">Crea el pago y recibe el webhook que confirma y acredita cada recarga.</span></div>
+            <span class="wallet-item-estado ok">Activo</span>
           </div>
           <div class="wallet-item">
             <span class="wallet-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
-            <div class="wallet-item-txt"><span class="wallet-item-tit">Validación legal y contable</span><span class="wallet-item-sub">Comprobantes, conciliación y tratamiento de saldos de terceros.</span></div>
-            <span class="wallet-item-estado">Pendiente</span>
+            <div class="wallet-item-txt"><span class="wallet-item-tit">Saldos y movimientos</span><span class="wallet-item-sub">Descuento atómico por viaje y comprobante por cada operación en Supabase.</span></div>
+            <span class="wallet-item-estado ok">Activo</span>
           </div>
         </div>
-
         <div class="wallet-seccion">Movimientos</div>
-        <div class="wallet-vacio">
+        <div class="wallet-vacio" id="wallet-movimientos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
-          Aún no hay movimientos.<br>Cuando se conecte la pasarela verás aquí tus recargas, pagos y comisiones.
+          Aún no hay movimientos.<br>Tus recargas y pagos de viajes aparecerán aquí.
         </div>
-
         <div class="wallet-aviso">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <div><b>Modo demostración.</b> El saldo y los botones están deshabilitados: no se procesa dinero real. Las recargas se activarán al integrar una pasarela de pago autorizada.</div>
+          <div><b>Pagos protegidos por Mercado Pago.</b> Las recargas se acreditan automáticamente cuando Mercado Pago aprueba el pago. BIKAR nunca ve ni guarda los datos de tu tarjeta.</div>
         </div>
-
         <button type="button" class="btn-main" id="wallet-entendido" style="margin-top:14px">Entendido</button>
       </div>
     </div>
   </div>
-
   <!-- BENEFICIOS DEL VEHÍCULO (conductor) -->
   <div id="modal-beneficios" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="beneficios-titulo">
     <div class="modal-bikar-dialog">
@@ -1456,7 +1469,6 @@
       <button type="button" class="btn-main" id="guardar-beneficios" style="margin-top:14px">Guardar beneficios</button>
     </div>
   </div>
-
   <!-- DETALLE DE UN INGRESO -->
   <div id="modal-detalle-ingreso" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="detalle-ingreso-titulo">
     <div class="modal-bikar-dialog">
@@ -1466,7 +1478,6 @@
       <div class="modal-bikar-scroll" id="detalle-ingreso-cuerpo"></div>
     </div>
   </div>
-
   <!-- VIDEO DE PRESENTACIÓN DEL SERVICIO (pantalla completa) -->
   <div id="modal-video-servicio" class="oculto" role="dialog" aria-modal="true" aria-label="Video del servicio BIKAR">
     <div class="video-servicio-caja">
@@ -1474,7 +1485,6 @@
       <button type="button" class="video-servicio-cerrar" id="cerrar-video-servicio" aria-label="Cerrar video">✕</button>
     </div>
   </div>
-
   <!-- FORMULARIO DE ENVÍO (BIKAR ENVÍOS) -->
   <div id="modal-envio-form" class="oculto" role="dialog" aria-modal="true" aria-labelledby="envio-titulo">
     <div class="envio-dialog">
@@ -1514,7 +1524,31 @@
       <button type="button" class="btn-main" id="envio-guardar" style="margin-top:2px">Continuar con el envío</button>
     </div>
   </div>
-
+  <!-- RECARGA BILLETERA BIKAR (Mercado Pago) -->
+  <div id="modal-recarga-bikar" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="recarga-bikar-titulo">
+    <div class="modal-bikar-dialog modal-pequena">
+      <button type="button" class="modal-bikar-cerrar" id="cerrar-recarga-bikar" aria-label="Cerrar recarga">×</button>
+      <span class="modal-kicker">BIKAR · Recargar</span>
+      <h2 class="modal-titulo" id="recarga-bikar-titulo">Recargar Billetera BIKAR</h2>
+      <div class="modal-bikar-scroll">
+        <p class="modal-instrucciones">Elige el monto y paga de forma segura con <b>Mercado Pago</b> (tarjeta, Yape o saldo MP). Tu saldo se acredita al aprobarse el pago.</p>
+        <div class="recarga-saldo-actual">Saldo actual: <b id="recarga-saldo-actual">S/ 0.00</b></div>
+        <div class="recarga-montos" id="recarga-montos">
+          <button type="button" class="recarga-monto" data-monto="10">S/ 10</button>
+          <button type="button" class="recarga-monto" data-monto="20">S/ 20</button>
+          <button type="button" class="recarga-monto" data-monto="30">S/ 30</button>
+          <button type="button" class="recarga-monto" data-monto="50">S/ 50</button>
+          <button type="button" class="recarga-monto" data-monto="100">S/ 100</button>
+          <button type="button" class="recarga-monto" data-monto="200">S/ 200</button>
+        </div>
+        <label class="favoritos-label" for="recarga-monto-custom">Otro monto (entre S/ 5 y S/ 2000)</label>
+        <input id="recarga-monto-custom" class="favoritos-control" type="number" min="5" max="2000" step="0.5" inputmode="decimal" placeholder="Ej: 25.00">
+        <p id="recarga-error" class="favoritos-error oculto" role="alert"></p>
+        <button type="button" class="btn-main" id="btn-pagar-recarga">Pagar con Mercado Pago</button>
+        <p class="favoritos-ayuda">Irás a la pasarela segura de Mercado Pago y volverás a BIKAR automáticamente. BIKAR nunca ve los datos de tu tarjeta.</p>
+      </div>
+    </div>
+  </div>
   <div id="toast"><span class="toast-icon">✓</span><span id="toast-text"></span></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -1531,6 +1565,11 @@
        2) Pega aquí SOLO la llave PÚBLICA (la privada va en los secretos de Supabase) */
     const URL_SW = "sw.js";
     const VAPID_PUBLIC_KEY = "BGDFHKQ8ZiiHOiWJk47Rw2fFAxjQLayhIowsYPNSb7eAEc85eR78o5AAjiYDoVTWSAP-Q-Ev5kFpembTpP_YObg";
+    /* ---- Billetera BIKAR · Mercado Pago ----
+       La PUBLIC KEY es visible por diseño. El ACCESS TOKEN jamás va aquí:
+       vive como secreto MP_ACCESS_TOKEN en la Edge Function create-mp-preference
+       (la función también acepta MP_ACCES_TOKEN por compatibilidad). */
+    const MP_PUBLIC_KEY = "APP_USR-02133edf-6aef-443f-8aa6-8919173861d2";
     const K_SESION = "bikar_usuario";
     const K_DOC = "bikar_documentacion_vehiculo";
     const K_TEMA = "bikar_theme_pref";
@@ -1606,7 +1645,6 @@
       const min = Math.max(0, Number(duracionMin || 0));
       const dem = demandaYTrafico();
       let total = 0;
-
       if (s.clave === 'taxi_auto' || s.clave === 'auto_particular') {
         const kmInc = Number(s.kmIncluidos != null ? s.kmIncluidos : 1.3);
         const minInc = Number(s.minIncluidos != null ? s.minIncluidos : 3.9);
@@ -1630,7 +1668,6 @@
       } else {
         total = Math.max(s.minTarifa || 5.40, (s.base || 2.90) + dist * (s.porKm || 1.25));
       }
-
       if (s.capacidadPasajeros === 6) total *= 1.30;  // 6 pasajeros: +30%
       if (s.conMascota) total *= 1.10;               // BIKAR PET: +10%
       return Math.round(total * 10) / 10;            // redondeo a S/ 0.10
@@ -1786,7 +1823,7 @@
     const envioDeViaje = (v) => !!v && (v.categoria_envio != null || v.detalle_envio != null || /env[ií]o/i.test(String(v.nombre_servicio || '')) || normalizarClaveServicio(v.tipo_servicio || v.nombre_servicio) === 'moto_delivery');
     const viajeConMascota = (v) => !!v && (v.con_mascota === true || /mascota|\bpet\b/i.test(String(v.nombre_servicio || '')));
     /* ---- MÉTODOS DE PAGO: el pasajero elige Efectivo o Billetera digital; solo lo reciben conductores que lo aceptan ---- */
-    const ETIQUETA_PAGO = { efectivo: '💵 Efectivo', billetera: '📱 Billetera digital' };
+    const ETIQUETA_PAGO = { efectivo: '💵 Efectivo', billetera: '📱 Billetera digital', bikar: '💳 Billetera BIKAR' };
     // Lista de billeteras del conductor (columna 'billeteras'; si no existe, la billetera única de las columnas anteriores)
     function billeterasDe(c) {
       let lista = [];
@@ -1819,11 +1856,13 @@
     }
     const metodoPagoDeViaje = (v) => {
       const m = String((v && v.metodo_pago) || '').toLowerCase();
+      if (m.indexOf('bikar') >= 0) return 'bikar';   // Billetera BIKAR (saldo prepaidado con Mercado Pago)
       return m.indexOf('billetera') >= 0 ? 'billetera' : (m.indexOf('efectivo') >= 0 ? 'efectivo' : '');
     };
     const conductorAceptaPago = (v) => {
       const m = metodoPagoDeViaje(v);
-      return !m || (m === 'billetera' ? pagoConductor.billetera : pagoConductor.efectivo);
+      if (!m || m === 'bikar') return true;   // Billetera BIKAR: BIKAR paga al conductor, todos la aceptan
+      return m === 'billetera' ? pagoConductor.billetera : pagoConductor.efectivo;
     };
     function sumarPagoOpcion(opcion, pago) {
       const p = pagosPorOpcion[opcion] || (pagosPorOpcion[opcion] = { efectivo: 0, billetera: 0, billeteras: [] });
@@ -1843,36 +1882,75 @@
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
     }
     /* ============================ MAPA ============================ */
+    /* Estilo CLARO tipo BIKAR: manzanas crema/beige, calles blancas, parques suaves y agua celeste */
     const ESTILO_CLARO = [
-      {elementType:'geometry',stylers:[{color:'#f5f7fa'}]},
+      {elementType:'geometry',stylers:[{color:'#f6f3ec'}]},
       {elementType:'labels.icon',stylers:[{visibility:'off'}]},
-      {elementType:'labels.text.fill',stylers:[{color:'#5b6b78'}]},
-      {elementType:'labels.text.stroke',stylers:[{color:'#ffffff'},{weight:3}]},
-      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#cdd8e0'}]},
-      {featureType:'landscape.man_made',elementType:'geometry',stylers:[{color:'#eef1f5'}]},
-      {featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#7a8a95'}]},
-      {featureType:'poi.park',elementType:'geometry',stylers:[{color:'#dcecf3'}]},
-      {featureType:'road',elementType:'geometry',stylers:[{color:'#ffffff'}]},
-      {featureType:'road.highway',elementType:'geometry',stylers:[{color:'#ffe9b8'}]},
-      {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#f0d090'}]},
-      {featureType:'transit.line',elementType:'geometry',stylers:[{color:'#e3e7ec'}]},
-      {featureType:'water',elementType:'geometry',stylers:[{color:'#bcdcf0'}]}
+      {elementType:'labels.text.fill',stylers:[{color:'#9a917f'}]},
+      {elementType:'labels.text.stroke',stylers:[{color:'#f6f3ec'},{weight:3}]},
+      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#d9d0bd'}]},
+      {featureType:'landscape.man_made',elementType:'geometry',stylers:[{color:'#efe8d9'}]},
+      {featureType:'landscape.natural',elementType:'geometry',stylers:[{color:'#f3efe4'}]},
+      {featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#a89e8a'}]},
+      {featureType:'poi.park',elementType:'geometry',stylers:[{color:'#dde8cf'}]},
+      {featureType:'road',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
+      {featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#e6dfd0'},{weight:1}]},
+      {featureType:'road.arterial',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
+      {featureType:'road.highway',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
+      {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#e8dcc0'}]},
+      {featureType:'transit.line',elementType:'geometry',stylers:[{color:'#eae4d6'}]},
+      {featureType:'water',elementType:'geometry',stylers:[{color:'#cfe3ef'}]},
+      {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#8fb2c9'}]}
     ];
+    /* Estilo OSCURO tipo BIKAR: manzanas casi negras, calles grises y agua profunda */
     const ESTILO_OSCURO = [
-      {elementType:'geometry',stylers:[{color:'#1b1b1b'}]},
+      {elementType:'geometry',stylers:[{color:'#0a0a0a'}]},
       {elementType:'labels.icon',stylers:[{visibility:'off'}]},
-      {elementType:'labels.text.fill',stylers:[{color:'#9aa5ad'}]},
-      {elementType:'labels.text.stroke',stylers:[{color:'#121212'}]},
-      {featureType:'administrative',elementType:'geometry',stylers:[{color:'#2c3a44'}]},
-      {featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#7f8b93'}]},
-      {featureType:'poi.park',elementType:'geometry',stylers:[{color:'#17242c'}]},
-      {featureType:'road',elementType:'geometry',stylers:[{color:'#2a2a2a'}]},
-      {featureType:'road.arterial',elementType:'geometry',stylers:[{color:'#343434'}]},
-      {featureType:'road.highway',elementType:'geometry',stylers:[{color:'#3e4a52'}]},
-      {featureType:'water',elementType:'geometry',stylers:[{color:'#0e1c26'}]},
-      {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#4785A8'}]}
+      {elementType:'labels.text.fill',stylers:[{color:'#8f8f8f'}]},
+      {elementType:'labels.text.stroke',stylers:[{color:'#0a0a0a'},{weight:3}]},
+      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#2e2e2e'}]},
+      {featureType:'landscape.man_made',elementType:'geometry',stylers:[{color:'#111111'}]},
+      {featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#7c7c7c'}]},
+      {featureType:'poi.park',elementType:'geometry',stylers:[{color:'#10150f'}]},
+      {featureType:'road',elementType:'geometry.fill',stylers:[{color:'#3d3d3d'}]},
+      {featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#1c1c1c'}]},
+      {featureType:'road.arterial',elementType:'geometry.fill',stylers:[{color:'#454545'}]},
+      {featureType:'road.highway',elementType:'geometry.fill',stylers:[{color:'#4a4a4a'}]},
+      {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#242424'}]},
+      {featureType:'transit.line',elementType:'geometry',stylers:[{color:'#262626'}]},
+      {featureType:'water',elementType:'geometry',stylers:[{color:'#04070b'}]},
+      {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#4d6f8a'}]}
     ];
     const estiloActual = () => document.body.classList.contains('dark-mode') ? ESTILO_OSCURO : ESTILO_CLARO;
+    /* Color de la ruta según el tema: azul vivo en claro, azul acero apagado en oscuro */
+    const colorRuta = () => document.body.classList.contains('dark-mode') ? '#4E7699' : '#3E80C4';
+    const svgDataUri = (svg) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    /* ---- Auto BIKAR (imagen oficial) · un auto por cada conductor disponible activo ---- */
+    const URL_AUTO_BIKAR = 'https://i.imgur.com/YeYIqfD.png';
+    /* ---- Insignias de recogida (pasajero saludando) y destino (bandera) ----
+       Claro: cuadro naranja con ícono blanco y borde oscuro.
+       Oscuro: cuadro blanco con ícono naranja. Ambos con tallo y sombra suave. */
+    function iconoInsignia(tipo) {
+      const oscuro = document.body.classList.contains('dark-mode');
+      const fondo = oscuro ? '#ffffff' : '#F6A31C';
+      const borde = oscuro ? '#ffffff' : '#141414';
+      const tinta = oscuro ? '#F6A31C' : '#ffffff';
+      const tallo = oscuro ? '#20303f' : '#171f28';
+      const dibujo = tipo === 'destino'
+        ? '<path d="M18.6 12.4v23.2" fill="none" stroke="' + tinta + '" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<path d="M20.4 13.6c3.6-2.2 7.2 2 10.8 0.2v11.6c-3.6 2.2-7.2-2-10.8-0.2z" fill="' + tinta + '"/>'
+        : '<circle cx="27.2" cy="15.4" r="5" fill="' + tinta + '"/>' +
+          '<path d="M20.8 25.2c-3.4-1.4-5.9-4.6-6.8-8.6" fill="none" stroke="' + tinta + '" stroke-width="4.4" stroke-linecap="round"/>' +
+          '<circle cx="13.4" cy="14.4" r="2.9" fill="' + tinta + '"/>' +
+          '<rect x="20.6" y="22.6" width="12.6" height="13.6" rx="4.4" fill="' + tinta + '"/>' +
+          '<path d="M33 25.4c2.6 1.7 4 4.4 4.2 7.6" fill="none" stroke="' + tinta + '" stroke-width="4.4" stroke-linecap="round"/>';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="52" height="66" viewBox="0 0 52 66">' +
+        '<defs><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.35"/></filter></defs>' +
+        '<rect x="23" y="44" width="6" height="18" rx="2.4" fill="' + tallo + '"/>' +
+        '<g filter="url(#s)"><rect x="4" y="2.5" width="44" height="44" rx="13" fill="' + fondo + '" stroke="' + borde + '" stroke-width="2.6"/>' +
+        '<g transform="translate(2,1.5)">' + dibujo + '</g></g></svg>';
+      return svgDataUri(svg);
+    }
     function cargarGoogleMaps() {
       const s = document.createElement('script');
       s.src = 'https://maps.googleapis.com/maps/api/js?key=' + GOOGLE_MAPS_API_KEY +
@@ -1881,12 +1959,104 @@
       s.onerror = () => { if (statusPasajero) statusPasajero.textContent = 'No se pudo cargar Google Maps. Revisa tu conexión.'; };
       document.head.appendChild(s);
     }
-    function iconoMarcador(color) {
+    function iconoMarcador(color, tipo) {
       return {
-        path: 'M12 2C7.6 2 4 5.6 4 10c0 5.8 8 12 8 12s8-6.2 8-12c0-4.4-3.6-8-8-8z',
-        fillColor: color, fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 2,
-        scale: 1.7, anchor: new google.maps.Point(12, 22)
+        url: iconoInsignia(tipo === 'destino' ? 'destino' : 'origen'),
+        scaledSize: new google.maps.Size(44, 56),
+        anchor: new google.maps.Point(22, 53),
+        labelOrigin: new google.maps.Point(22, 20)
       };
+    }
+    /* ---- Autos BIKAR en el mapa: uno por CADA conductor conectado (activo) en la app ----
+       Si la ficha del conductor tiene coordenadas (latitud/longitud, lat/lng, ubicacion, etc.)
+       se dibuja en su posición real; si no, se muestra en una posición estable cerca del pasajero. */
+    const autosConectados = new Map();   // id de conductor -> marcador
+    function limpiarAutosMapa() {
+      autosConectados.forEach((m) => { try { m.setMap(null); } catch (e) {} });
+      autosConectados.clear();
+    }
+    const hashIdConductor = (id) => { const s = String(id); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+    function coordsDeConductor(u) {
+      if (!u || typeof u !== 'object') return null;
+      const pares = [['latitud','longitud'],['lat','lng'],['lat','lon'],['latitude','longitude'],
+        ['ubicacion_lat','ubicacion_lng'],['ultima_lat','ultima_lng'],['posicion_lat','posicion_lng'],
+        ['ultima_ubicacion_lat','ultima_ubicacion_lng']];
+      const valida = (a, b) => {
+        const la = Number(a), lo = Number(b);
+        return isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && (la !== 0 || lo !== 0)
+          ? { lat: la, lng: lo } : null;
+      };
+      for (const [a, b] of pares) { const c = valida(u[a], u[b]); if (c) return c; }
+      for (const k of ['ubicacion', 'ubicacion_actual', 'posicion', 'ultima_ubicacion']) {
+        let v = u[k];
+        if (typeof v === 'string' && v.trim().startsWith('{')) { try { v = JSON.parse(v); } catch (e) { continue; } }
+        if (v && typeof v === 'object') { const c = valida(v.lat ?? v.latitud, v.lng ?? v.lon ?? v.longitud); if (c) return c; }
+      }
+      return null;
+    }
+    async function cargarAutosConectados() {
+      if (!db || !map || modoActual !== 'pasajero' || !usuarioActual) { if (modoActual !== 'pasajero') limpiarAutosMapa(); return; }
+      try {
+        const { data, error } = await db.from('usuarios').select('*').eq('tipo_usuario', 'conductor').limit(MAX_FILAS);
+        if (error || !data) return;
+        const tieneEstado = data.some((f) => 'conductor_activo' in f);
+        const ahora = Date.now();
+        const activos = data.filter((u) => {
+          if (!tieneEstado) return true;
+          if (u.conductor_activo !== true) return false;
+          if (u.ultima_conexion && u.recibe_push !== true) {
+            const t = new Date(u.ultima_conexion).getTime();
+            if (!isNaN(t) && (ahora - t) > VENTANA_ACTIVO_MS) return false;
+          }
+          return true;
+        });
+        const centro = origen || (map.getCenter ? { lat: map.getCenter().lat(), lng: map.getCenter().lng() } : null);
+        if (!centro) return;
+        const mGradoLat = 111320;
+        const mGradoLng = Math.max(1, 111320 * Math.cos(centro.lat * Math.PI / 180));
+        const vistos = new Set();
+        activos.forEach((u) => {
+          const id = String(u.id);
+          vistos.add(id);
+          const h = hashIdConductor(id);
+          const real = coordsDeConductor(u);
+          let pos;
+          if (real) {
+            pos = real;
+          } else {
+            // posición estable por conductor (espiral áurea) alrededor del punto de partida
+            const ang = ((h * 137.508) % 360) * Math.PI / 180;
+            const radio = 170 + (h % 6) * 95 + ((h * 53) % 70);
+            pos = { lat: centro.lat + (Math.sin(ang) * radio) / mGradoLat, lng: centro.lng + (Math.cos(ang) * radio) / mGradoLng };
+          }
+          const rumbo = (h * 67 + 25) % 360;
+          const existente = autosConectados.get(id);
+          if (existente) {
+            existente.setPosition(pos);
+          } else {
+            autosConectados.set(id, new google.maps.Marker({
+              position: pos, map, zIndex: 18, clickable: false,
+              title: 'Conductor BIKAR conectado',
+              icon: {
+                url: URL_AUTO_BIKAR,
+                scaledSize: new google.maps.Size(64, 64),
+                anchor: new google.maps.Point(32, 32),
+                rotation: rumbo - 90   // la imagen del auto mira hacia la derecha
+              }
+            }));
+          }
+        });
+        autosConectados.forEach((m, id) => {
+          if (!vistos.has(id)) { try { m.setMap(null); } catch (e) {} autosConectados.delete(id); }
+        });
+      } catch (e) {}
+    }
+    /* Reaplica insignias y color de ruta al cambiar entre modo claro y oscuro */
+    function refrescarVisualesMapa() {
+      if (!map) return;
+      if (marcadorOrigen) marcadorOrigen.setIcon(iconoMarcador('#4785A8', 'origen'));
+      if (marcadorDestino) marcadorDestino.setIcon(iconoMarcador('#4785A8', 'destino'));
+      if (directionsRenderer) directionsRenderer.setOptions({ polylineOptions: { strokeColor: colorRuta(), strokeOpacity: .96, strokeWeight: 7 } });
     }
     window.iniciarMapa = function () {
       map = new google.maps.Map($('map'), {
@@ -1901,7 +2071,7 @@
       directionsService = new google.maps.DirectionsService();
       directionsRenderer = new google.maps.DirectionsRenderer({
         map, suppressMarkers: true, preserveViewport: true,
-        polylineOptions: { strokeColor:'#4785A8', strokeOpacity:.95, strokeWeight:6 }
+        polylineOptions: { strokeColor: colorRuta(), strokeOpacity: .96, strokeWeight: 7 }
       });
       infoOrigen = new google.maps.InfoWindow({ disableAutoPan: true, maxWidth: 280 });
       map.addListener('click', (e) => {
@@ -1916,6 +2086,7 @@
         destinoGuardadoPendiente = null;
         usarDireccionGuardada(lugar);
       }
+      if (modoActual === 'pasajero') cargarAutosConectados();
     };
     /* ============================ GEOCODIFICACIÓN ============================ */
     const comp = (list, tipo) => { const c = (list || []).find(x => x.types.includes(tipo)); return c ? c.short_name : ''; };
@@ -1994,7 +2165,7 @@
       origenDetalle = detalle || '';
       if (!marcadorOrigen) {
         marcadorOrigen = new google.maps.Marker({
-          position: coords, map, icon: iconoMarcador('#4785A8'), zIndex: 20,
+          position: coords, map, icon: iconoMarcador('#4785A8', 'origen'), zIndex: 20,
           title: modoActual === 'conductor' ? 'Mi ubicación' : 'Punto de partida'
         });
         marcadorOrigen.addListener('click', mostrarPopupOrigen);
@@ -2017,7 +2188,7 @@
       destinoDetalle = detalle || '';
       if (!marcadorDestino) {
         marcadorDestino = new google.maps.Marker({
-          position: coords, map, icon: iconoMarcador('#4785A8'), zIndex: 21, title: 'Destino'
+          position: coords, map, icon: iconoMarcador('#4785A8', 'destino'), zIndex: 21, title: 'Destino'
         });
       } else marcadorDestino.setPosition(coords);
       if (centrar) map.panTo(coords);
@@ -2081,6 +2252,7 @@
       }, (res, status) => {
         if (status === 'OK' && res.routes.length) {
           directionsRenderer.setDirections(res);
+          directionsRenderer.setOptions({ polylineOptions: { strokeColor: colorRuta(), strokeOpacity: .96, strokeWeight: 7 } });
           const leg = res.routes[0].legs[0];
           distanciaKm = leg.distance.value / 1000;
           duracionMin = Math.max(2, Math.round(leg.duration.value / 60));
@@ -2270,6 +2442,7 @@
       lsSet(K_TEMA, esOscuro ? 'dark' : 'light');
       actualizarIconoTema();
       if (map) map.setOptions({ styles: estiloActual() });
+      refrescarVisualesMapa();
       setTimeout(mostrarPopupOrigen, 120);
     }
     inicializarTema();
@@ -3000,6 +3173,7 @@
         uiPasajero.classList.remove('oculto');
         btnConductorEstado.classList.add('oculto');
         iniciarPushPasajero(false);
+        cargarAutosConectados();   // autos de todos los conductores conectados, visibles para el pasajero
         if (usuario.tipo_usuario === 'comercio' && !uiPasajero.querySelector('.comercio-info')) {
           uiPasajero.insertAdjacentHTML('afterbegin',
             '<div class="comercio-info"><b>Comercio activo:</b> ' +
@@ -3043,13 +3217,11 @@
       clearInterval(timerGratuito);
       if (!esConductorSesionActual()) { caja.classList.add('oculto'); return; }
       caja.classList.remove('oculto');
-
       const fin = fechaFinGratuito();
       const inicio = new Date(fin.getTime());
       inicio.setMonth(inicio.getMonth() - 2);
       const total = Math.max(1, fin.getTime() - inicio.getTime());
       const icono = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-
       const pintar = () => {
         let ms = fin.getTime() - Date.now();
         const vencido = ms <= 0;
@@ -3078,11 +3250,9 @@
             ? 'Tu periodo gratuito terminó. Se aplica la comisión de <b>' + comisionConductorPorcentaje() + '%</b> sobre cada viaje.'
             : 'Te quedan <b>' + dias + ' días</b> sin comisiones. Después se aplicará la comisión de <b>' + comisionConductorPorcentaje() + '%</b>.') + '</p>';
       };
-
       pintar();
       timerGratuito = setInterval(pintar, 1000);
     }
-
     function actualizarChipUsuario() {
       btnCambiarModo.textContent = nombreUsuario(usuarioActual);
       btnCambiarModo.title = 'Sesión activa: ' + (usuarioActual && usuarioActual.tipo_usuario ? usuarioActual.tipo_usuario.toUpperCase() : 'BIKAR');
@@ -3090,6 +3260,8 @@
     function abrirMenuPerfil() {
       menuPerfil.classList.remove('oculto');
       perfilSuperior.classList.add('activo');
+      $('backdrop-menu-perfil').classList.add('visible');
+      document.body.classList.add('menu-perfil-abierto');
       menuPerfil.querySelectorAll('.menu-perfil-item').forEach((el) => {
         el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
       });
@@ -3097,9 +3269,12 @@
     function cerrarMenuPerfil() {
       menuPerfil.classList.add('oculto');
       perfilSuperior.classList.remove('activo');
+      $('backdrop-menu-perfil').classList.remove('visible');
+      document.body.classList.remove('menu-perfil-abierto');
       menuSubservicios.classList.add('oculto');
       menuTiposServicios.setAttribute('aria-expanded', 'false');
     }
+    $('backdrop-menu-perfil').addEventListener('click', cerrarMenuPerfil);
     perfilSuperior.addEventListener('click', (e) => {
       e.stopPropagation();
       abierto(menuPerfil) ? cerrarMenuPerfil() : abrirMenuPerfil();
@@ -3121,10 +3296,112 @@
         valor.innerHTML = formatoMoneda(isFinite(saldo) && saldo > 0 ? saldo : 0) + '<small>PEN</small>';
       }
       modal.classList.remove('oculto');
+      cargarMovimientosBilletera();
+      // Saldo fresco desde la base de datos (por si el webhook acreditó una recarga)
+      filaUsuarioPorId(usuarioActual).then((f) => {
+        if (f && f.saldo_billetera != null && usuarioActual) {
+          usuarioActual.saldo_billetera = Number(f.saldo_billetera);
+          guardarSesion();
+          if (valor) valor.innerHTML = formatoMoneda(Number(f.saldo_billetera)) + '<small>PEN</small>';
+        }
+      }).catch(() => {});
     }
     function cerrarBilleteraBikar() {
       $('modal-billetera-bikar').classList.add('oculto');
     }
+    /* ---- Movimientos reales de la Billetera BIKAR (tabla billetera_movimientos) ---- */
+    async function cargarMovimientosBilletera() {
+      const cont = $('wallet-movimientos');
+      if (!cont || !db || !usuarioActual || usuarioActual.id == null) return;
+      try {
+        const { data, error } = await db.from('billetera_movimientos').select('*')
+          .eq('usuario_id', String(usuarioActual.id)).order('id', { ascending: false }).limit(12);
+        if (error || !data || !data.length) return;   // conserva el estado vacío
+        const icoIn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>';
+        const icoOut = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-6h10l2 6h2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>';
+        cont.classList.remove('wallet-vacio');
+        cont.classList.add('wallet-lista');
+        cont.innerHTML = data.map((m) => {
+          const monto = Number(m.monto) || 0;
+          const ingreso = monto >= 0;
+          const tit = m.tipo === 'recarga' ? 'Recarga · Mercado Pago'
+            : (m.tipo === 'pago_viaje' ? 'Pago de viaje' + (m.viaje_id ? ' #' + m.viaje_id : '') : 'Movimiento');
+          const f = m.created_at ? new Date(m.created_at) : null;
+          const sub = (f && !isNaN(f) ? textoFecha(f) : 'Sin fecha') + (m.mp_payment_id ? ' · MP ' + m.mp_payment_id : '');
+          const est = String(m.estado || 'pendiente').toLowerCase();
+          const chip = '<span class="wallet-item-estado' + (est === 'aprobado' ? ' ok' : '') + '">' + esc(est) + '</span>';
+          return '<div class="wallet-item">' +
+            '<span class="wallet-item-icono">' + (ingreso ? icoIn : icoOut) + '</span>' +
+            '<div class="wallet-item-txt"><span class="wallet-item-tit">' + esc(tit) + '</span>' +
+            '<span class="wallet-item-sub">' + esc(sub) + '</span></div>' +
+            '<div style="text-align:right;flex-shrink:0"><b class="pago-fila-valor" style="color:' + (ingreso ? 'var(--primary-color)' : 'var(--text-color)') + '">' +
+            (ingreso ? '+ ' : '− ') + formatoMoneda(Math.abs(monto)) + '</b><br>' + chip + '</div></div>';
+        }).join('');
+      } catch (e) {}
+    }
+    /* ---- Recarga con Mercado Pago (Edge Function create-mp-preference) ---- */
+    let montoRecargaBikar = 20;
+    function pintarMontosRecarga() {
+      const custom = $('recarga-monto-custom').value;
+      $('recarga-montos').querySelectorAll('.recarga-monto').forEach((b) => {
+        b.classList.toggle('sel', !custom && Number(b.dataset.monto) === montoRecargaBikar);
+      });
+    }
+    function abrirRecargaBikar() {
+      montoRecargaBikar = 20;
+      $('recarga-saldo-actual').textContent = formatoMoneda(Number((usuarioActual || {}).saldo_billetera || 0));
+      $('recarga-monto-custom').value = '';
+      $('recarga-error').classList.add('oculto');
+      const btn = $('btn-pagar-recarga');
+      btn.disabled = false; btn.textContent = 'Pagar con Mercado Pago';
+      pintarMontosRecarga();
+      $('modal-recarga-bikar').classList.remove('oculto');
+    }
+    function cerrarRecargaBikar() { $('modal-recarga-bikar').classList.add('oculto'); }
+    $('recarga-montos').addEventListener('click', (e) => {
+      const b = e.target.closest('.recarga-monto');
+      if (!b) return;
+      montoRecargaBikar = Number(b.dataset.monto);
+      $('recarga-monto-custom').value = '';
+      pintarMontosRecarga();
+    });
+    $('recarga-monto-custom').addEventListener('input', () => {
+      montoRecargaBikar = Number($('recarga-monto-custom').value || 0);
+      pintarMontosRecarga();
+    });
+    $('cerrar-recarga-bikar').addEventListener('click', cerrarRecargaBikar);
+    $('modal-recarga-bikar').addEventListener('click', (e) => { if (e.target === $('modal-recarga-bikar')) cerrarRecargaBikar(); });
+    $('btn-pagar-recarga').addEventListener('click', async () => {
+      const err = $('recarga-error');
+      const fallo = (t) => { err.textContent = t; err.classList.remove('oculto'); };
+      const monto = Math.round(Number(montoRecargaBikar) * 100) / 100;
+      if (!usuarioActual || usuarioActual.id == null) return fallo('Inicia sesión para recargar tu billetera.');
+      if (!db) return fallo('Sin conexión con el servidor. Inténtalo de nuevo.');
+      if (!isFinite(monto) || monto < 5 || monto > 2000) return fallo('El monto debe estar entre S/ 5 y S/ 2000.');
+      err.classList.add('oculto');
+      const btn = $('btn-pagar-recarga');
+      btn.disabled = true; btn.textContent = 'Conectando con Mercado Pago…';
+      try {
+        const { data, error } = await db.functions.invoke('create-mp-preference', {
+          body: { tipo: 'recarga', monto, usuario_id: String(usuarioActual.id), return_url: urlAppBase() }
+        });
+        if (error) {
+          // Muestra la causa REAL que devolvió la función (no solo "non-2xx")
+          let detalle = error.message || 'No se pudo crear el pago';
+          try {
+            const cuerpo = await error.context.json();
+            if (cuerpo && (cuerpo.error || cuerpo.message)) detalle = cuerpo.error || cuerpo.message;
+          } catch (e2) {}
+          throw new Error(detalle);
+        }
+        const url = data && (data.init_point || data.sandbox_init_point);
+        if (!url) throw new Error('La función no devolvió el enlace de pago (init_point)');
+        window.location.href = url;   // pasarela segura de Mercado Pago; volverás con ?bikar_recarga=ok
+      } catch (e) {
+        fallo('No se pudo iniciar el pago: ' + (e && e.message) + ' · Revisa la función create-mp-preference y el secreto MP_ACCESS_TOKEN.');
+        btn.disabled = false; btn.textContent = 'Pagar con Mercado Pago';
+      }
+    });
     $('menu-item-billetera').addEventListener('click', () => { cerrarMenuPerfil(); abrirBilleteraBikar(); });
     $('btn-perfil-billetera').addEventListener('click', () => { modalPerfil.classList.add('oculto'); abrirBilleteraBikar(); });
     $('cerrar-billetera-bikar').addEventListener('click', cerrarBilleteraBikar);
@@ -3133,9 +3410,8 @@
     $('modal-billetera-bikar').querySelectorAll('[data-wallet]').forEach((b) => {
       b.addEventListener('click', () => {
         const accion = b.dataset.wallet;
-        mostrarToast(accion === 'recargar'
-          ? 'Recargas disponibles al conectar la pasarela de pago'
-          : 'El pago de comisiones se habilitará con la billetera real', 'i');
+        if (accion === 'recargar') { abrirRecargaBikar(); return; }
+        mostrarToast('El pago de comisiones se habilitará próximamente', 'i');
       });
     });
     $('menu-item-ayuda').addEventListener('click', () => { cerrarMenuPerfil(); abrirModalAyuda(); });
@@ -3673,7 +3949,7 @@
           const pago = metodoPagoDeViaje(v);
           if (esPagos) {
             return [String(v.id ?? ''), fecha, pdfTxt(nombreServicio(v)),
-              pago === 'billetera' ? 'Billetera digital' : (pago === 'efectivo' ? 'Efectivo' : '-'),
+              pago === 'bikar' ? 'Billetera BIKAR' : (pago === 'billetera' ? 'Billetera digital' : (pago === 'efectivo' ? 'Efectivo' : '-')),
               estadoLegible(v.estado), (con ? '+ ' : '- ') + pdfMoneda(valor(v))];
           }
           return [String(v.id ?? ''), fecha, pdfTxt(nombreServicio(v)),
@@ -3752,9 +4028,15 @@
       return partes.length ? partes[partes.length - 1].toLowerCase() : '';
     }
     function esViajeFueraCiudad() {
-      const a = ciudadDe(origenDetalle);
-      const b = ciudadDe(destinoDetalle);
-      return !!a && !!b && a !== b;
+      // La alerta solo aparece si el destino está a 29 km o más a la redonda del punto de partida
+      let km = Number(distanciaKm || 0);
+      try {
+        if (origen && destino && window.google && google.maps && google.maps.geometry) {
+          km = google.maps.geometry.spherical.computeDistanceBetween(
+            new google.maps.LatLng(origen), new google.maps.LatLng(destino)) / 1000;
+        }
+      } catch (e) {}
+      return km >= 29;
     }
     function actualizarAvisoCiudad() {
       const aviso = $('aviso-fuera-ciudad');
@@ -3804,7 +4086,6 @@
           '<button type="button" class="parada-quitar" data-quitar="' + i + '" aria-label="Quitar parada">✕</button>' +
         '</div>';
       }).join('');
-
       lista.querySelectorAll('[data-parada]').forEach((inp) => {
         const i = Number(inp.dataset.parada);
         const cont = lista.querySelector('[data-sug="' + i + '"]');
@@ -3842,7 +4123,6 @@
           setTimeout(() => { if (cont) cont.innerHTML = ''; }, 220);
         });
       });
-
       lista.querySelectorAll('[data-quitar]').forEach((b) => {
         b.addEventListener('click', () => {
           const idx = Number(b.dataset.quitar);
@@ -3965,7 +4245,7 @@
         '<div class="modal-kicker">' + esc(String(v.nombre_servicio || v.tipo_servicio || 'Servicio')) + '</div>' +
         '<p class="modal-instrucciones" style="margin:0 0 10px">' +
           (fecha ? fecha.toLocaleDateString('es-PE', { day:'2-digit', month:'long', year:'numeric' }) + ' · ' + dos(fecha.getHours()) + ':' + dos(fecha.getMinutes()) : 'Sin fecha') +
-          (metodo ? ' · ' + (metodo === 'billetera' ? 'Billetera digital' : 'Efectivo') : '') +
+          (metodo ? ' · ' + (metodo === 'bikar' ? 'Billetera BIKAR' : (metodo === 'billetera' ? 'Billetera digital' : 'Efectivo')) : '') +
           ' · ' + esc(String(v.estado || 'solicitado')) +
         '</p>' +
         '<div class="di-ruta">' +
@@ -3985,7 +4265,6 @@
     }
     $('cerrar-detalle-ingreso').addEventListener('click', () => $('modal-detalle-ingreso').classList.add('oculto'));
     $('modal-detalle-ingreso').addEventListener('click', (e) => { if (e.target === $('modal-detalle-ingreso')) $('modal-detalle-ingreso').classList.add('oculto'); });
-
     /* ============================ SERVICIO DEL CONDUCTOR ============================ */
     async function resolverServicioDelConductor() {
       claveServicioConductor = null;
@@ -4249,6 +4528,14 @@
       const s = servicioSeleccionado;
       if (!s) { btnConfirmarServicio.disabled = true; btnConfirmarServicio.textContent = 'Selecciona un servicio'; return; }
       if (!metodoPagoSeleccionado) { btnConfirmarServicio.disabled = true; btnConfirmarServicio.textContent = 'Elige un método de pago'; return; }
+      if (metodoPagoSeleccionado === 'bikar') {
+        const saldoBikar = Number((usuarioActual || {}).saldo_billetera || 0);
+        if (saldoBikar < tarifaConParadas()) {
+          btnConfirmarServicio.disabled = true;
+          btnConfirmarServicio.textContent = 'Saldo insuficiente · recarga tu billetera';
+          return;
+        }
+      }
       if ((s.esEnvio || normalizarClaveServicio(s.clave) === 'moto_delivery') && !envioSolicitud) {
         btnConfirmarServicio.disabled = true;
         btnConfirmarServicio.textContent = 'Completa los datos del envío';
@@ -4317,7 +4604,7 @@
     function mostrarMetodosPago(opcion) {
       const caja = $('metodo-pago-pasajero');
       const p = pagosPorOpcion[opcion] || { efectivo: 1, billetera: 0, billeteras: [] };
-      const disponible = { efectivo: p.efectivo > 0, billetera: p.billetera > 0 };
+      const disponible = { efectivo: p.efectivo > 0, billetera: p.billetera > 0, bikar: true };
       if (metodoPagoSeleccionado && !disponible[metodoPagoSeleccionado]) metodoPagoSeleccionado = null;
       if (!metodoPagoSeleccionado) {
         const unicos = ['efectivo', 'billetera'].filter((m) => disponible[m]);
@@ -4332,18 +4619,24 @@
       $('mp-billetera-sub').textContent = disponible.billetera
         ? (p.billeteras.length ? p.billeteras.slice(0, 3).join(' · ') : p.billetera + ' conductor' + (p.billetera > 1 ? 'es' : ''))
         : 'No disponible';
+      const saldoBikar = Number((usuarioActual || {}).saldo_billetera || 0);
+      $('mp-bikar-sub').textContent = 'Saldo ' + formatoMoneda(saldoBikar);
       const info = $('metodo-pago-info');
       if (metodoPagoSeleccionado === 'efectivo') {
         info.textContent = 'Pagas en efectivo directamente a tu conductor al terminar el viaje.';
       } else if (metodoPagoSeleccionado === 'billetera') {
         info.textContent = 'Cuando un conductor acepte verás su ' + (p.billeteras.length ? p.billeteras.join(', ') : 'billetera digital') +
           ', el número de cuenta y su código QR para pagarle.';
+      } else if (metodoPagoSeleccionado === 'bikar') {
+        info.innerHTML = 'Pagas al confirmar con tu saldo BIKAR (recargas con Mercado Pago) y BIKAR le paga al conductor. Saldo: <b>' +
+          formatoMoneda(saldoBikar) + '</b> · <button type="button" class="btn-mini" id="btn-recarga-desde-pago">Recargar</button>';
       } else {
         info.textContent = 'Elige cómo vas a pagar: solo te asignaremos conductores que acepten ese método.';
       }
       caja.classList.remove('oculto');
     }
     $('metodo-pago-pasajero').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'btn-recarga-desde-pago') { abrirRecargaBikar(); return; }
       const b = e.target.closest('.metodo-pago-btn');
       if (!b || b.disabled || !servicioSeleccionado) return;
       metodoPagoSeleccionado = b.dataset.metodo;
@@ -4394,7 +4687,8 @@
         estado: 'solicitado'
       };
       if (servicio.conMascota) registro.con_mascota = true;
-      if (servicio.metodoPago) registro.metodo_pago = servicio.metodoPago;   // 'efectivo' | 'billetera'
+      if (servicio.metodoPago) registro.metodo_pago = servicio.metodoPago;   // 'efectivo' | 'billetera' | 'bikar'
+      if (servicio.metodoPago === 'bikar') registro.estado_pago = 'pendiente';   // se marca 'pagado' al descontar el saldo
       registro.tarifa_base = Number(servicio.tarifaBase || servicio.tarifa || 0);
       registro.paradas = Array.isArray(servicio.paradas) ? servicio.paradas : [];
       registro.paradas_total = Number(servicio.paradasTotal || 0);
@@ -4415,8 +4709,8 @@
       }
       let { data, error } = await db.from('viajes').insert([registro]).select();
       // Si aún no se ejecutó el SQL de mascotas, envíos o métodos de pago, el viaje se guarda igual sin esas columnas
-      if (error && /con_mascota|metodo_pago|categoria_envio|detalle_envio|envio_prohibidos|paradas|recargo_paradas|tarifa_base|fuera_ciudad|aviso_peaje|origen_ciudad|destino_ciudad|remitente|destinatario/i.test(String(error.message || ''))) {
-        ['con_mascota','metodo_pago','categoria_envio','detalle_envio','envio_prohibidos_aceptado',
+      if (error && /con_mascota|metodo_pago|estado_pago|pagado_en|categoria_envio|detalle_envio|envio_prohibidos|paradas|recargo_paradas|tarifa_base|fuera_ciudad|aviso_peaje|origen_ciudad|destino_ciudad|remitente|destinatario/i.test(String(error.message || ''))) {
+        ['con_mascota','metodo_pago','estado_pago','pagado_en','categoria_envio','detalle_envio','envio_prohibidos_aceptado',
          'paradas','paradas_total','recargo_paradas','tarifa_base','fuera_ciudad','aviso_peaje',
          'origen_ciudad','destino_ciudad','remitente_nombre','remitente_telefono',
          'destinatario_nombre','destinatario_telefono'].forEach((k) => { delete registro[k]; });
@@ -4427,6 +4721,26 @@
         btnConfirmarServicio.disabled = false;
         btnConfirmarServicio.textContent = 'Confirmar ' + servicio.etiqueta + ' · ' + formatoMoneda(servicio.tarifa);
         return;
+      }
+      /* ---- Billetera BIKAR: descuento atómico del saldo (RPC) antes de avisar a los conductores ---- */
+      if (servicio.metodoPago === 'bikar' && data && data.length) {
+        const viajeNuevo = data[0];
+        const { data: saldoNuevo, error: errPago } = await db.rpc('bikar_billetera_pagar_viaje', {
+          p_viaje_id: String(viajeNuevo.id),
+          p_pasajero_id: String(usuarioActual ? (usuarioActual.id || usuarioActual.Id) : PASAJERO_ID_PRUEBA)
+        });
+        if (errPago) {
+          try { await db.from('viajes').update({ estado: 'cancelado', cancelado_por: 'pasajero' }).eq('id', viajeNuevo.id); } catch (e) {}
+          btnConfirmarServicio.disabled = false;
+          btnConfirmarServicio.textContent = 'Confirmar ' + servicio.etiqueta + ' · ' + formatoMoneda(servicio.tarifa);
+          mostrarToast(/SALDO/i.test(String(errPago.message || ''))
+            ? 'Saldo insuficiente · recarga tu Billetera BIKAR'
+            : 'No se pudo cobrar el viaje: ' + errPago.message, '!');
+          abrirRecargaBikar();
+          return;
+        }
+        if (usuarioActual) { usuarioActual.saldo_billetera = Number(saldoNuevo); guardarSesion(); }
+        mostrarToast('Pago descontado de tu Billetera BIKAR · ' + formatoMoneda(servicio.tarifa));
       }
       mostrarToast(servicio.etiqueta + ' solicitado con éxito');
       cerrarPanelServicios();
@@ -5492,6 +5806,39 @@
       registrarServiceWorker();
       suscribirRealtime();
       verificarSesionGuardada();
+      // Autos de los conductores conectados: refresco periódico para el pasajero
+      setInterval(() => {
+        if (!document.hidden && modoActual === 'pasajero') cargarAutosConectados();
+      }, 15000);
+      // Regreso desde la pasarela de Mercado Pago (?bikar_recarga=ok|pendiente|error)
+      try {
+        const qs = new URLSearchParams(location.search);
+        if (qs.has('bikar_recarga')) {
+          const estadoRecarga = qs.get('bikar_recarga');
+          history.replaceState(null, '', location.pathname);
+          setTimeout(async () => {
+            mostrarToast(estadoRecarga === 'ok'
+              ? '¡Recarga recibida! Tu saldo se acreditará al confirmarse el pago'
+              : (estadoRecarga === 'pendiente' ? 'Pago pendiente en Mercado Pago · te avisaremos al confirmarse' : 'La recarga no se completó'),
+              estadoRecarga === 'ok' ? '✓' : '!');
+            // El webhook acredita el saldo: se consulta unas veces hasta verlo reflejado
+            for (let i = 0; i < 6; i++) {
+              await new Promise((r) => setTimeout(r, 3000));
+              if (!usuarioActual) break;
+              const fila = await filaUsuarioPorId(usuarioActual);
+              if (fila && fila.saldo_billetera != null) {
+                const nuevo = Number(fila.saldo_billetera);
+                if (nuevo !== Number(usuarioActual.saldo_billetera || 0)) {
+                  usuarioActual.saldo_billetera = nuevo;
+                  guardarSesion();
+                  mostrarToast('Saldo actualizado: ' + formatoMoneda(nuevo));
+                  break;
+                }
+              }
+            }
+          }, 1500);
+        }
+      } catch (e) {}
       window.addEventListener('focus', () => {
         verificarViajeEnProgresoUsuario();
         if (modoActual === 'conductor' && conductorActivo) cargarViajesSolicitados();
