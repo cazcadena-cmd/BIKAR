@@ -456,6 +456,30 @@
     .mapa-viaje.ampliado #mapa-btn-ampliar{top:calc(12px + env(safe-area-inset-top))}
     .mapa-viaje.ampliado #mapa-btn-vista{top:calc(60px + env(safe-area-inset-top))}
     body.mapa-ampliado{overflow:hidden}
+    /* ============================================================
+       [ORDEN PROFESIONAL] FICHA DEL CONDUCTOR EN CUADRÍCULA UNIFORME
+       Servicio · Vehículo · Placa · Calificación + foto del vehículo
+       ============================================================ */
+    #card-persona .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+    #card-persona .cd-celda{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--field-bg);border:1px solid var(--border-color);min-width:0}
+    #card-persona .cd-label{font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-text)}
+    #card-persona .cd-valor{display:flex;align-items:center;gap:7px;font-size:.84rem;font-weight:800;color:var(--text-color);line-height:1.3;min-width:0}
+    #card-persona .cd-valor > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #card-persona .cd-valor svg{width:15px;height:15px;flex-shrink:0;color:var(--primary-color)}
+    #card-persona .cd-placa{display:inline-block;padding:3px 10px;border:1.5px dashed var(--primary-color);border-radius:8px;font-weight:800;letter-spacing:.12em;color:var(--primary-color);background:var(--card-bg)}
+    #card-persona .cd-rating svg{color:var(--accent-amber);fill:var(--accent-amber)}
+    #card-persona .cd-rating b{font-size:.92rem}
+    #card-persona .cd-rating small{color:var(--muted-text);font-weight:700}
+    #card-persona .cd-sin{font-size:.76rem;font-weight:700;color:var(--muted-text)}
+    #card-persona .cd-foto{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:12px;background:var(--field-bg);border:1px solid var(--border-color);cursor:pointer;text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s;color:var(--text-color);font-family:inherit}
+    #card-persona .cd-foto:hover{border-color:var(--primary-color);transform:translateY(-1px);box-shadow:var(--shadow)}
+    #card-persona .cd-foto-img{width:64px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--border-color);background:var(--card-bg);flex-shrink:0}
+    #card-persona .cd-foto-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+    #card-persona .cd-foto-txt b{font-size:.82rem;font-weight:800}
+    #card-persona .cd-foto-txt small{font-size:.68rem;color:var(--muted-text);font-weight:600}
+    #card-persona .cd-foto-zoom{flex-shrink:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card-bg);border:1px solid var(--border-color);color:var(--primary-color)}
+    #card-persona .cd-foto-zoom svg{width:15px;height:15px}
+    @media (max-width:360px){#card-persona .cd-grid{grid-template-columns:1fr}}
     @media (max-width:420px){main{padding:14px}.card,.status-card{padding:16px}.pin-digitos span,.pin-inputs input{width:52px}}
   </style>
 </head>
@@ -1291,30 +1315,30 @@
         return '<span class="mini-tag rating-tag">' + SVG.estrella + 'Sin calificaciones</span>';
       };
       if (info.rol === 'conductor') {
-        /* Fila de servicio / modelo de vehículo */
-        const partesSrv = [];
-        if (info.tipo_servicio) partesSrv.push(info.tipo_servicio);
-        if (info.vehiculo) partesSrv.push(info.vehiculo);
-        if (partesSrv.length) {
-          const claveSrv = normalizarClaveServicio(info.tipo_servicio);
-          chips.push('<div class="conductor-tags-top"><span class="vehicle-tag">' + (ICONO_SERVICIO[claveSrv] || SVG.ruta) + esc(partesSrv.join(' · ')) + '</span></div>');
-        }
-        /* [MODIFICACIÓN 4]: Junto a la placa está la foto real del vehículo y la calificación debajo */
-        let bloquePlaca = '<div class="vehiculo-placa-bloque">' +
-          '<div class="placa-foto-fila">' +
-            '<span class="mini-tag placa-tag">' + SVG.placa + '<span class="placa">' +
-              (info.placa ? esc(info.placa) : 'Placa no registrada') + '</span></span>';
+        /* [ORDEN PROFESIONAL] Cuadrícula uniforme: Servicio · Vehículo · Placa · Calificación */
+        const claveSrv = normalizarClaveServicio(info.tipo_servicio);
+        const servicioTxt = info.tipo_servicio || 'Servicio BIKAR';
+        const vehiculoTxt = info.vehiculo || 'No registrado';
+        const placaTxt = info.placa ? String(info.placa).toUpperCase() : 'No registrada';
+        const ratingTxt = info.calificacion
+          ? SVG.estrella + '<b>' + esc(info.calificacion) + '</b>' + (info.totalCalif ? '<small>(' + esc(info.totalCalif) + ')</small>' : '')
+          : SVG.estrella + '<span class="cd-sin">Sin calificaciones</span>';
+        chips.push(
+          '<div class="cd-grid">' +
+            '<div class="cd-celda"><span class="cd-label">Servicio</span><span class="cd-valor">' + (ICONO_SERVICIO[claveSrv] || SVG.ruta) + '<span>' + esc(servicioTxt) + '</span></span></div>' +
+            '<div class="cd-celda"><span class="cd-label">Vehículo</span><span class="cd-valor">' + SVG.auto + '<span>' + esc(vehiculoTxt) + '</span></span></div>' +
+            '<div class="cd-celda"><span class="cd-label">Placa</span><span class="cd-valor"><span class="cd-placa">' + esc(placaTxt) + '</span></span></div>' +
+            '<div class="cd-celda"><span class="cd-label">Calificación</span><span class="cd-valor cd-rating">' + ratingTxt + '</span></div>' +
+          '</div>'
+        );
+        /* Foto real del vehículo en una franja limpia (toca para ampliar) */
         if (info.foto_vehiculo) {
-          bloquePlaca += '<button type="button" class="vehiculo-thumb-chip" id="btn-ver-foto-vehiculo" title="Ver foto completa del vehículo">' +
-            '<img src="' + esc(info.foto_vehiculo) + '" alt="Vehículo" class="vehiculo-mini-img" onerror="this.parentElement.style.display=\'none\'">' +
-            '<span class="vehiculo-thumb-txt">Foto vehículo</span>' +
-            SVG.zoom +
-            '</button>';
+          chips.push('<button type="button" class="cd-foto" id="btn-ver-foto-vehiculo" title="Ver foto completa del vehículo">' +
+            '<img src="' + esc(info.foto_vehiculo) + '" alt="Vehículo" class="cd-foto-img" onerror="this.closest(\'.cd-foto\').style.display=\'none\'">' +
+            '<span class="cd-foto-txt"><b>Foto del vehículo</b><small>Toca para ampliar</small></span>' +
+            '<span class="cd-foto-zoom">' + SVG.zoom + '</span>' +
+          '</button>');
         }
-        bloquePlaca += '</div>' +
-          '<div class="calificacion-debajo-placa">' + chipRating() + '</div>' +
-          '</div>';
-        chips.push(bloquePlaca);
       } else {
         /* [MODIFICACIÓN 1 Y 5]: Pasajero sin teléfono, sin correo y sin viajes */
         chips.push('<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
@@ -1573,12 +1597,16 @@
        - Efectivo: se paga al conductor al terminar.
        - Billetera digital: cuando un conductor acepta, el pasajero ve su billetera,
          el número de cuenta (para copiar) y su QR (para ampliar y escanear).
+       - Billetera BIKAR: el pasajero ya pagó con su saldo BIKAR (recargado con
+         Mercado Pago) desde app.html; aquí se refleja para ambos roles.
        ============================================================ */
-    const ETIQUETA_PAGO = { efectivo: 'Efectivo', billetera: 'Billetera digital' };
+    const ETIQUETA_PAGO = { efectivo: 'Efectivo', billetera: 'Billetera digital', bikar: 'Billetera BIKAR' };
     const SVG_EFECTIVO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>';
     const SVG_BILLETERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 9h-5a3 3 0 0 0 0 6h5V9z"/></svg>';
+    const SVG_TARJETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>';
     const metodoPagoDeViaje = (v) => {
       const m = String((v && v.metodo_pago) || '').toLowerCase();
+      if (m.indexOf('bikar') >= 0) return 'bikar';   /* Billetera BIKAR (saldo prepaidado con Mercado Pago) */
       return m.indexOf('billetera') >= 0 ? 'billetera' : (m.indexOf('efectivo') >= 0 ? 'efectivo' : '');
     };
     let seqPago = 0;
@@ -1624,9 +1652,23 @@
       const tarifa = esc(formatoMoneda(tarifaDelViaje(v)));
       const esCond = (rolUsuario === 'conductor');
       $('pago-metodo').innerHTML = metodo
-        ? (metodo === 'billetera' ? SVG_BILLETERA : SVG_EFECTIVO) + '<span>' + (esCond ? 'El pasajero pagará con: ' : 'Elegiste: ') + ETIQUETA_PAGO[metodo] + '</span>'
+        ? (metodo === 'bikar' ? SVG_TARJETA : (metodo === 'billetera' ? SVG_BILLETERA : SVG_EFECTIVO)) + '<span>' + (metodo === 'bikar' ? (esCond ? 'El pasajero pagó con: ' : 'Pagaste con: ') : (esCond ? 'El pasajero pagará con: ' : 'Elegiste: ')) + ETIQUETA_PAGO[metodo] + '</span>'
         : SVG_BILLETERA + '<span>Métodos de pago</span>';
       card.style.display = 'block';
+      /* Billetera BIKAR: el viaje se pagó con el saldo BIKAR (Mercado Pago) desde app.html.
+         Se refleja igual para pasajero y conductor, con o sin conductor asignado. */
+      if (metodo === 'bikar') {
+        const pagado = String(v.estado_pago || '').toLowerCase() === 'pagado';
+        const chipsBikar = '<div class="pago-acepta"><span class="pago-acepta-label">' + (esCond ? 'Método del pasajero:' : 'Pagaste con:') + '</span>' +
+          '<span class="pago-chip">' + SVG_TARJETA + 'Billetera BIKAR · Mercado Pago</span>' +
+          (pagado ? '<span class="pago-chip">' + SVG.check + 'Pagado</span>' : '') +
+          '</div>';
+        const notaBikar = esCond
+          ? 'El pasajero pagó <b>' + tarifa + '</b> con su <b>Billetera BIKAR</b> (recargada con Mercado Pago). No cobres este viaje en efectivo: BIKAR te liquida el servicio.'
+          : 'Pagaste <b>' + tarifa + '</b> con tu <b>Billetera BIKAR</b> al solicitar el viaje. No pagues nada adicional al conductor: BIKAR se encarga de pagarle.';
+        pintarCuerpoPago(chipsBikar + '<p class="pago-nota">' + notaBikar + '</p>');
+        return;
+      }
       if (v.conductor_id == null) {
         pintarCuerpoPago('<p class="pago-nota">' + (metodo === 'efectivo'
           ? 'Paga <b>' + tarifa + '</b> en efectivo a tu conductor al terminar el viaje.'
@@ -2418,34 +2460,86 @@
       mascotas: 'Apto para mascotas'
     };
     const recorridoViaje = [];
-    /* Colores azul neón de la ruta según el tema */
+    /* Colores de la ruta BIKAR (los mismos de app.html) según el tema */
     const COLORES_MAPA = {
-      oscuro: { glow: '#0a5cff', base: '#1ab5ff', rec: '#22e8ff', dash: '#eafcff', fondo: '#171a1f' },
-      claro:  { glow: '#0047ff', base: '#0a9bff', rec: '#00b3ff', dash: '#ffffff', fondo: '#e5e3df' }
+      oscuro: { glow: '#4E7699', base: '#4E7699', rec: '#5B87AC', dash: '#ffffff', fondo: '#0a0a0a' },
+      claro:  { glow: '#3E80C4', base: '#3E80C4', rec: '#2E6FB2', dash: '#ffffff', fondo: '#f6f3ec' }
     };
+    /* Estilo CLARO tipo BIKAR (idéntico a app.html): manzanas crema/beige, calles blancas */
     const ESTILO_MAPA_CLARO = [
-      { featureType: 'poi', elementType: 'labels', stylers: [{ visibility: 'off' }] },
-      { featureType: 'transit', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] }
+      {elementType:'geometry',stylers:[{color:'#f6f3ec'}]},
+      {elementType:'labels.icon',stylers:[{visibility:'off'}]},
+      {elementType:'labels.text.fill',stylers:[{color:'#9a917f'}]},
+      {elementType:'labels.text.stroke',stylers:[{color:'#f6f3ec'},{weight:3}]},
+      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#d9d0bd'}]},
+      {featureType:'landscape.man_made',elementType:'geometry',stylers:[{color:'#efe8d9'}]},
+      {featureType:'landscape.natural',elementType:'geometry',stylers:[{color:'#f3efe4'}]},
+      {featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#a89e8a'}]},
+      {featureType:'poi.park',elementType:'geometry',stylers:[{color:'#dde8cf'}]},
+      {featureType:'road',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
+      {featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#e6dfd0'},{weight:1}]},
+      {featureType:'road.arterial',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
+      {featureType:'road.highway',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
+      {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#e8dcc0'}]},
+      {featureType:'transit.line',elementType:'geometry',stylers:[{color:'#eae4d6'}]},
+      {featureType:'water',elementType:'geometry',stylers:[{color:'#cfe3ef'}]},
+      {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#8fb2c9'}]}
     ];
-    const ESTILO_MAPA_OSCURO = ESTILO_MAPA_CLARO.concat([
-      { elementType: 'geometry', stylers: [{ color: '#171a1f' }] },
-      { elementType: 'labels.text.stroke', stylers: [{ color: '#171a1f' }] },
-      { elementType: 'labels.text.fill', stylers: [{ color: '#8b949e' }] },
-      { featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{ color: '#2a2f37' }] },
-      { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#c9d1d9' }] },
-      { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#171a1f' }] },
-      { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#15211d' }] },
-      { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a2f37' }] },
-      { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#1b1e24' }] },
-      { featureType: 'road', elementType: 'labels.text.fill', stylers: [{ color: '#9aa4af' }] },
-      { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3a414c' }] },
-      { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#1b1e24' }] },
-      { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#c9d1d9' }] },
-      { featureType: 'transit', elementType: 'geometry', stylers: [{ color: '#22262d' }] },
-      { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0a1520' }] },
-      { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#4b5a6a' }] },
-      { featureType: 'water', elementType: 'labels.text.stroke', stylers: [{ color: '#0a1520' }] }
-    ]);
+    /* Estilo OSCURO tipo BIKAR (idéntico a app.html): manzanas casi negras, calles grises */
+    const ESTILO_MAPA_OSCURO = [
+      {elementType:'geometry',stylers:[{color:'#0a0a0a'}]},
+      {elementType:'labels.icon',stylers:[{visibility:'off'}]},
+      {elementType:'labels.text.fill',stylers:[{color:'#8f8f8f'}]},
+      {elementType:'labels.text.stroke',stylers:[{color:'#0a0a0a'},{weight:3}]},
+      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#2e2e2e'}]},
+      {featureType:'landscape.man_made',elementType:'geometry',stylers:[{color:'#111111'}]},
+      {featureType:'poi',elementType:'labels.text.fill',stylers:[{color:'#7c7c7c'}]},
+      {featureType:'poi.park',elementType:'geometry',stylers:[{color:'#10150f'}]},
+      {featureType:'road',elementType:'geometry.fill',stylers:[{color:'#3d3d3d'}]},
+      {featureType:'road',elementType:'geometry.stroke',stylers:[{color:'#1c1c1c'}]},
+      {featureType:'road.arterial',elementType:'geometry.fill',stylers:[{color:'#454545'}]},
+      {featureType:'road.highway',elementType:'geometry.fill',stylers:[{color:'#4a4a4a'}]},
+      {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#242424'}]},
+      {featureType:'transit.line',elementType:'geometry',stylers:[{color:'#262626'}]},
+      {featureType:'water',elementType:'geometry',stylers:[{color:'#04070b'}]},
+      {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#4d6f8a'}]}
+    ];
+    /* ---- Estética BIKAR de app.html: insignias (pasajero / bandera) y auto oficial ---- */
+    const URL_AUTO_BIKAR_V = 'https://i.imgur.com/YeYIqfD.png';
+    const svgDataUriV = (svg) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    function iconoInsigniaViaje(tipo) {
+      const oscuro = document.body.classList.contains('dark-theme');
+      const fondo = oscuro ? '#ffffff' : '#F6A31C';
+      const borde = oscuro ? '#ffffff' : '#141414';
+      const tinta = oscuro ? '#F6A31C' : '#ffffff';
+      const tallo = oscuro ? '#20303f' : '#171f28';
+      const dibujo = tipo === 'destino'
+        ? '<path d="M18.6 12.4v23.2" fill="none" stroke="' + tinta + '" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<path d="M20.4 13.6c3.6-2.2 7.2 2 10.8 0.2v11.6c-3.6 2.2-7.2-2-10.8-0.2z" fill="' + tinta + '"/>'
+        : '<circle cx="27.2" cy="15.4" r="5" fill="' + tinta + '"/>' +
+          '<path d="M20.8 25.2c-3.4-1.4-5.9-4.6-6.8-8.6" fill="none" stroke="' + tinta + '" stroke-width="4.4" stroke-linecap="round"/>' +
+          '<circle cx="13.4" cy="14.4" r="2.9" fill="' + tinta + '"/>' +
+          '<rect x="20.6" y="22.6" width="12.6" height="13.6" rx="4.4" fill="' + tinta + '"/>' +
+          '<path d="M33 25.4c2.6 1.7 4 4.4 4.2 7.6" fill="none" stroke="' + tinta + '" stroke-width="4.4" stroke-linecap="round"/>';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="52" height="66" viewBox="0 0 52 66">' +
+        '<defs><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.35"/></filter></defs>' +
+        '<rect x="23" y="44" width="6" height="18" rx="2.4" fill="' + tallo + '"/>' +
+        '<g filter="url(#s)"><rect x="4" y="2.5" width="44" height="44" rx="13" fill="' + fondo + '" stroke="' + borde + '" stroke-width="2.6"/>' +
+        '<g transform="translate(2,1.5)">' + dibujo + '</g></g></svg>';
+      return svgDataUriV(svg);
+    }
+    function iconoBadgeViaje(tipo) {
+      return { url: iconoInsigniaViaje(tipo), scaledSize: new google.maps.Size(44, 56), anchor: new google.maps.Point(22, 53) };
+    }
+    function iconoAutoViaje(rumbo) {
+      return { url: URL_AUTO_BIKAR_V, scaledSize: new google.maps.Size(56, 56), anchor: new google.maps.Point(28, 28), rotation: (rumbo || 0) - 90 };
+    }
+    function rumboEntre(a, b) {
+      const rad = Math.PI / 180;
+      const y = Math.sin((b.lng - a.lng) * rad) * Math.cos(b.lat * rad);
+      const x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos((b.lng - a.lng) * rad);
+      return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
     const svgMapa = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
     const SVG_MAPA_AMPLIAR = svgMapa('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>');
     const SVG_MAPA_REDUCIR = svgMapa('<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>');
@@ -2646,41 +2740,35 @@
         map: mapaViaje, position: punto, clickable: false, zIndex: 20,
         icon: iconoHalo(c, 18, 0.3, 0.9)
       });
-      const urlIcono = new URL('icon-192.png', location.href).href;
+      /* Vehículo: el auto oficial BIKAR (igual que en app.html), orientado según el rumbo */
       marcadorViaje = new google.maps.Marker({
         map: mapaViaje,
         position: punto,
         title: 'Vehículo BIKAR',
-        icon: {
-          url: urlIcono,
-          scaledSize: new google.maps.Size(42, 42),
-          anchor: new google.maps.Point(21, 21)
-        },
+        icon: iconoAutoViaje(0),
         zIndex: 30
       });
-      /* Si el icono de la app no existe, se usa un punto neón como vehículo */
+      /* Si la imagen del auto no carga, se usa un punto neón como vehículo */
       const prueba = new Image();
       prueba.onerror = () => {
         if (marcadorViaje) marcadorViaje.setIcon({ path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#ffffff', fillOpacity: 1, strokeColor: coloresMapa().rec, strokeWeight: 4 });
       };
-      prueba.src = urlIcono;
+      prueba.src = URL_AUTO_BIKAR_V;
       mapaViaje.addListener('dragstart', () => { if (modoSeguir) establecerModoSeguir(false, true); });
     }
     function dibujarMarcadoresFijos(pts) {
       marcadoresFijos.forEach((m) => m.setMap(null));
       marcadoresFijos = [];
-      const agregar = (pos, texto, color, titulo, escala) => {
-        marcadoresFijos.push(new google.maps.Marker({
-          map: mapaViaje, position: pos, title: titulo, clickable: false, zIndex: 10,
-          icon: iconoPunto(color, escala),
-          label: { text: texto, color: '#ffffff', fontWeight: '800', fontSize: '12px' }
-        }));
-      };
       const ini = (pts && pts.origen && typeof pts.origen === 'object') ? pts.origen : rutaReal[0];
       const fin = (pts && pts.destino && typeof pts.destino === 'object') ? pts.destino : rutaReal[rutaReal.length - 1];
-      if (ini) agregar(ini, 'A', '#22c55e', 'Origen', 11);
-      if (pts) pts.paradas.forEach((p, i) => agregar(p, String(i + 1), '#f59e0b', 'Parada ' + (i + 1), 9));
-      if (fin) agregar(fin, 'B', '#ef4444', 'Destino', 11);
+      /* Insignias BIKAR como en app.html: pasajero saludando en A y bandera en B */
+      if (ini) marcadoresFijos.push(new google.maps.Marker({ map: mapaViaje, position: ini, title: 'Origen', clickable: false, zIndex: 12, icon: iconoBadgeViaje('origen') }));
+      if (pts) pts.paradas.forEach((p, i) => marcadoresFijos.push(new google.maps.Marker({
+        map: mapaViaje, position: p, title: 'Parada ' + (i + 1), clickable: false, zIndex: 11,
+        icon: iconoPunto('#f59e0b', 9),
+        label: { text: String(i + 1), color: '#ffffff', fontWeight: '800', fontSize: '12px' }
+      })));
+      if (fin) marcadoresFijos.push(new google.maps.Marker({ map: mapaViaje, position: fin, title: 'Destino', clickable: false, zIndex: 12, icon: iconoBadgeViaje('destino') }));
     }
     /* Dibuja la ruta real en azul neón: halo, base, tramo recorrido y brillo que fluye de A hacia B */
     function dibujarRutaCompleta(ruta) {
@@ -2741,13 +2829,17 @@
       const base = moverHasta || posVehiculo;
       if (Math.abs(base.lat - destino.lat) < 1e-7 && Math.abs(base.lng - destino.lng) < 1e-7) return;
       if (distM(posVehiculo, destino) > 600) {
+        const rumboSalto = rumboEntre(posVehiculo, destino);
         posVehiculo = { lat: destino.lat, lng: destino.lng };
         marcadorViaje.setPosition(posVehiculo);
+        marcadorViaje.setIcon(iconoAutoViaje(rumboSalto));
         if (haloVehiculo) haloVehiculo.setPosition(posVehiculo);
         moverHasta = null;
         if (modoSeguir && mapaViaje) mapaViaje.setCenter(posVehiculo);
         return;
       }
+      /* El auto BIKAR apunta hacia donde se dirige (la imagen mira a la derecha) */
+      if (distM(posVehiculo, destino) > 4) marcadorViaje.setIcon(iconoAutoViaje(rumboEntre(posVehiculo, destino)));
       moverDesde = { lat: posVehiculo.lat, lng: posVehiculo.lng };
       moverHasta = { lat: destino.lat, lng: destino.lng };
       moverT0 = performance.now();
@@ -2880,6 +2972,8 @@
       if (rutaViaje) rutaViaje.setOptions({ strokeColor: c.base });
       if (polRec) polRec.setOptions({ strokeColor: c.rec });
       if (haloVehiculo && reducirMov) haloVehiculo.setIcon(iconoHalo(c, 20, 0.3, 0.9));
+      /* Las insignias (pasajero / bandera) también cambian con el tema, como en app.html */
+      if (rutaReal.length > 1) dibujarMarcadoresFijos(puntosRutaViaje());
     }
     function renderMapaViaje() {
       const cont = $('mapa-viaje');
