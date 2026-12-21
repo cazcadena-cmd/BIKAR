@@ -938,6 +938,30 @@
     .recarga-monto.sel{border-color:var(--primary-color);background:rgba(71,133,168,.16);box-shadow:0 0 0 3px rgba(71,133,168,.15)}
     #wallet-movimientos .pago-fila-valor{font-size:.78rem}
     .wallet-item-estado.ok{background:rgba(71,133,168,.16);border-color:rgba(71,133,168,.5);color:var(--primary-color)}
+    /* ============================================================
+       BIKAR · CAMBIO DE ROL (otras cuentas del mismo DNI)
+       Botones grandes en fila bajo «Cerrar sesión» · claro y oscuro
+       ============================================================ */
+    .menu-cambio-rol{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:6px;max-width:calc(100vw - 28px)}
+    .menu-cambio-rol.oculto{display:none!important}
+    .menu-cambio-rol .cr-titulo{padding-left:4px;font-size:.56rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-text);text-shadow:0 1px 8px rgba(0,0,0,.25)}
+    .menu-cambio-rol .cr-fila{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap}
+    .btn-cambio-rol{flex:1 1 150px;min-width:150px;display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;cursor:pointer;text-align:left;
+      color:var(--text-color);background:var(--glass-bg-strong);border:1px solid var(--glass-border);
+      -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+      box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 var(--glass-highlight);
+      transition:border-color .2s,transform .18s,box-shadow .2s;animation:menuItemIn .34s cubic-bezier(.2,.9,.25,1.2) both}
+    .cr-fila .btn-cambio-rol:nth-child(2){animation-delay:.08s}
+    .btn-cambio-rol:hover{transform:translateY(-2px);border-color:var(--primary-color);box-shadow:0 10px 26px rgba(71,133,168,.28),0 0 0 3px rgba(71,133,168,.12)}
+    .btn-cambio-rol:active{transform:scale(.97)}
+    .btn-cambio-rol:disabled{opacity:.6;cursor:wait;transform:none}
+    .btn-cambio-rol .cr-ico{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary-color),var(--deep-blue));color:#fff;box-shadow:0 6px 16px rgba(71,133,168,.35)}
+    .btn-cambio-rol .cr-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .btn-cambio-rol .cr-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+    .btn-cambio-rol .cr-sub{font-size:.56rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-text)}
+    .btn-cambio-rol .cr-rol{font-size:.88rem;font-weight:800;color:var(--text-color);line-height:1.15}
+    #menu-perfil:has(.menu-cambio-rol:not(.oculto)){max-height:calc(100dvh - 88px - env(safe-area-inset-top));overflow-y:auto;overflow-x:hidden;padding:2px 8px 12px 0;scrollbar-width:thin;pointer-events:auto}
   </style>
   <script>
     (function(){
@@ -996,6 +1020,11 @@
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span>
       <span class="mi-txt">Cerrar sesión</span>
     </button>
+    <!-- CAMBIO DE ROL: otras cuentas del mismo DNI creadas en INICIO (solo se muestran las que existan) -->
+    <div id="menu-cambio-rol" class="menu-cambio-rol oculto" aria-label="Navegar con otro rol">
+      <span class="cr-titulo">Tus otras cuentas</span>
+      <div class="cr-fila" id="cr-fila"></div>
+    </div>
   </nav>
   <div id="backdrop-menu-perfil"></div>
   <button id="btn-theme-toggle" class="btn-theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
@@ -1427,24 +1456,6 @@
             </div>
           </div>
         </div>
-        <div class="wallet-seccion">Integración con Mercado Pago</div>
-        <div class="wallet-lista">
-          <div class="wallet-item">
-            <span class="wallet-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-            <div class="wallet-item-txt"><span class="wallet-item-tit">Pasarela Mercado Pago</span><span class="wallet-item-sub">Credencial MP_ACCESS_TOKEN guardada como secreto en Supabase.</span></div>
-            <span class="wallet-item-estado ok">Activo</span>
-          </div>
-          <div class="wallet-item">
-            <span class="wallet-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2"/><path d="M12.5 8.5 5 16v3h3l7.5-7.5"/><path d="M16 4 20 8"/></svg></span>
-            <div class="wallet-item-txt"><span class="wallet-item-tit">Función create-mp-preference</span><span class="wallet-item-sub">Crea el pago y recibe el webhook que confirma y acredita cada recarga.</span></div>
-            <span class="wallet-item-estado ok">Activo</span>
-          </div>
-          <div class="wallet-item">
-            <span class="wallet-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
-            <div class="wallet-item-txt"><span class="wallet-item-tit">Saldos y movimientos</span><span class="wallet-item-sub">Descuento atómico por viaje y comprobante por cada operación en Supabase.</span></div>
-            <span class="wallet-item-estado ok">Activo</span>
-          </div>
-        </div>
         <div class="wallet-seccion">Movimientos</div>
         <div class="wallet-vacio" id="wallet-movimientos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
@@ -1565,11 +1576,12 @@
        2) Pega aquí SOLO la llave PÚBLICA (la privada va en los secretos de Supabase) */
     const URL_SW = "sw.js";
     const VAPID_PUBLIC_KEY = "BGDFHKQ8ZiiHOiWJk47Rw2fFAxjQLayhIowsYPNSb7eAEc85eR78o5AAjiYDoVTWSAP-Q-Ev5kFpembTpP_YObg";
-    /* ---- Billetera BIKAR · Mercado Pago ----
+    /* ---- Billetera BIKAR · Mercado Pago (APLICACIÓN DE PRODUCCIÓN) ----
        La PUBLIC KEY es visible por diseño. El ACCESS TOKEN jamás va aquí:
        vive como secreto MP_ACCESS_TOKEN en la Edge Function create-mp-preference
-       (la función también acepta MP_ACCES_TOKEN por compatibilidad). */
-    const MP_PUBLIC_KEY = "APP_USR-02133edf-6aef-443f-8aa6-8919173861d2";
+       (la función también acepta MP_ACCES_TOKEN por compatibilidad).
+       Esta Public Key y el Access Token del secreto deben ser de la MISMA aplicación. */
+    const MP_PUBLIC_KEY = "APP_USR-c044f8fd-cab6-451f-bed0-fc022f57a472";
     const K_SESION = "bikar_usuario";
     const K_DOC = "bikar_documentacion_vehiculo";
     const K_TEMA = "bikar_theme_pref";
@@ -3183,6 +3195,7 @@
         await verificarViajeEnProgresoUsuario();
       }
       actualizarChipUsuario();
+      cargarRolesDisponibles();   /* prepara los botones «Navegar como…» de las otras cuentas del DNI */
     }
     /* ============================ MENÚ DE PERFIL ============================ */
     /* ============================ PERIODO DE GRATUIDAD ============================ */
@@ -3262,6 +3275,7 @@
       perfilSuperior.classList.add('activo');
       $('backdrop-menu-perfil').classList.add('visible');
       document.body.classList.add('menu-perfil-abierto');
+      cargarRolesDisponibles();   /* botones «Navegar como…» de las otras cuentas del mismo DNI */
       menuPerfil.querySelectorAll('.menu-perfil-item').forEach((el) => {
         el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
       });
@@ -3284,6 +3298,79 @@
       if (menuPerfil.contains(e.target) || perfilSuperior.contains(e.target)) return;
       cerrarMenuPerfil();
     });
+    /* ============================ CAMBIO DE ROL (mismo DNI) ============================
+       Debajo de «Cerrar sesión» se muestra un botón grande por cada OTRO rol que el
+       usuario tenga creado en INICIO (pasajero / conductor / comercio con el mismo
+       documento). Si solo tiene una cuenta, no aparece ninguno. */
+    const ROLES_CAMBIO = {
+      pasajero: { etiqueta:'Pasajero', svg:'<svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' },
+      conductor: { etiqueta:'Conductor', svg:'<svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>' },
+      comercio: { etiqueta:'Comercio', svg:'<svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9 20v-6h6v6"/></svg>' }
+    };
+    let filasRolesCambio = [];
+    async function cargarRolesDisponibles() {
+      const cont = $('menu-cambio-rol'), fila = $('cr-fila');
+      if (!cont || !fila) return;
+      if (!db || !usuarioActual) { cont.classList.add('oculto'); return; }
+      const doc = String(usuarioActual.numero_documento || '').trim();
+      const correo = String(usuarioActual.email || usuarioActual.correo || '').trim();
+      let filas = [];
+      if (doc) filas = await consultarFilas('usuarios', '*', 'numero_documento', doc);
+      if ((!filas || !filas.length) && correo) filas = await consultarFilas('usuarios', '*', 'email', correo);
+      const actual = String(usuarioActual.tipo_usuario || 'pasajero').toLowerCase();
+      const vistas = new Set([actual]);
+      const otras = [];
+      (filas || []).forEach((u) => {
+        const rol = String(u.tipo_usuario || '').toLowerCase();
+        if (!ROLES_CAMBIO[rol] || vistas.has(rol)) return;
+        vistas.add(rol); otras.push(u);
+      });
+      filasRolesCambio = otras;
+      if (!otras.length) { cont.classList.add('oculto'); fila.innerHTML = ''; return; }
+      fila.innerHTML = otras.map((u) => {
+        const rol = String(u.tipo_usuario).toLowerCase();
+        const meta = ROLES_CAMBIO[rol];
+        return '<button type="button" class="btn-cambio-rol" data-rol="' + rol + '" title="Navegar como ' + meta.etiqueta + '">' +
+          '<span class="cr-ico">' + meta.svg + '</span>' +
+          '<span class="cr-txt"><span class="cr-sub">Navegar como</span><span class="cr-rol">' + meta.etiqueta + '</span></span>' +
+        '</button>';
+      }).join('');
+      fila.querySelectorAll('.btn-cambio-rol').forEach((b) => {
+        b.addEventListener('click', () => {
+          const destino = filasRolesCambio.find((u) => String(u.tipo_usuario).toLowerCase() === b.dataset.rol);
+          if (destino) cambiarARolCuenta(destino, b);
+        });
+      });
+      cont.classList.remove('oculto');
+    }
+    async function cambiarARolCuenta(fila, boton) {
+      if (!fila || !usuarioActual) return;
+      const rolNuevo = String(fila.tipo_usuario || '').toLowerCase();
+      if (rolNuevo === String(usuarioActual.tipo_usuario || '').toLowerCase()) return;
+      if (boton) boton.disabled = true;
+      cerrarMenuPerfil();
+      mostrarToast('Navegando como ' + (ROLES_CAMBIO[rolNuevo] ? ROLES_CAMBIO[rolNuevo].etiqueta : rolNuevo) + '…');
+      /* Si sales del rol conductor, queda inactivo para no seguir recibiendo viajes */
+      try {
+        if (String(usuarioActual.tipo_usuario || '').toLowerCase() === 'conductor' && usuarioActual.id != null) {
+          await db.from('usuarios').update({ conductor_activo: false }).eq('id', usuarioActual.id);
+        }
+      } catch (e) {}
+      try { await desactivarPush(); } catch (e) {}
+      const sesion = Object.assign({}, fila);
+      /* Igual que en INICIO: la sesión del conductor lleva su conductor_id y su vehículo */
+      if (rolNuevo === 'conductor') {
+        try {
+          const cid = await resolverConductorId(sesion);
+          if (cid != null) sesion.conductor_id = cid;
+          const vehs = cid != null ? await consultarFilas('vehiculos', 'tipo_servicio,capacidad_pasajeros,pet_friendly', 'conductor_id', cid) : [];
+          const v = vehs && vehs[0];
+          if (v) { sesion.tipo_servicio = v.tipo_servicio; sesion.capacidad_pasajeros = v.capacidad_pasajeros; sesion.pet_friendly = v.pet_friendly; }
+        } catch (e) {}
+      }
+      lsSet(K_SESION, JSON.stringify(sesion));
+      window.location.href = 'app.html';
+    }
     $('menu-item-perfil').addEventListener('click', () => { cerrarMenuPerfil(); abrirModalPerfil(); });
     $('menu-item-historial').addEventListener('click', () => { cerrarMenuPerfil(); abrirModalHistorial(); });
     /* ============================ MI BILLETERA BIKAR (demostración) ============================ */
