@@ -962,6 +962,51 @@
     .btn-cambio-rol .cr-sub{font-size:.56rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-text)}
     .btn-cambio-rol .cr-rol{font-size:.88rem;font-weight:800;color:var(--text-color);line-height:1.15}
     #menu-perfil:has(.menu-cambio-rol:not(.oculto)){max-height:calc(100dvh - 88px - env(safe-area-inset-top));overflow-y:auto;overflow-x:hidden;padding:2px 8px 12px 0;scrollbar-width:thin;pointer-events:auto}
+    /* ============================================================
+       BIKAR · ID + QR + TRANSFERENCIAS P2P (billetera única por persona)
+       ============================================================ */
+    .wallet-id-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;cursor:pointer;
+      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.08em;font-family:inherit}
+    .wallet-id-chip:hover{background:rgba(255,255,255,.26)}
+    .wallet-id-chip svg{width:12px;height:12px}
+    .wallet-alias{display:inline-flex;align-items:center;gap:5px}
+    .wallet-alias button{background:none;border:0;color:rgba(255,255,255,.9);cursor:pointer;padding:2px;display:grid;place-items:center}
+    .wallet-alias button svg{width:11px;height:11px}
+    .qr-bikar-marco{margin:12px auto 8px;padding:14px;border-radius:18px;background:#fff;max-width:280px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+    .qr-bikar-marco img{width:100%;height:auto;display:block;image-rendering:pixelated}
+    .qr-bikar-id{margin:6px 0 2px;font-size:1.05rem;font-weight:800;letter-spacing:.14em;color:var(--primary-color)}
+    .qr-bikar-alias{font-size:.74rem;font-weight:700;color:var(--muted-text);margin-bottom:10px}
+    .tf-pasos{display:flex;gap:6px;margin:2px 0 12px}
+    .tf-paso-dot{flex:1;height:4px;border-radius:99px;background:var(--field-border)}
+    .tf-paso-dot.on{background:linear-gradient(90deg,#3A6E8C,#4785A8)}
+    .tf-destino-card{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:rgba(71,133,168,.12);border:1px solid rgba(71,133,168,.4);margin-bottom:11px;text-align:left}
+    .tf-destino-avatar{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--primary-color),var(--deep-blue))}
+    .tf-destino-txt{flex:1;min-width:0}
+    .tf-destino-nombre{display:block;font-size:.9rem;font-weight:800;color:var(--text-color)}
+    .tf-destino-id{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;color:var(--primary-color)}
+    .tf-monto-wrap{position:relative;margin-bottom:8px}
+    .tf-monto-wrap b{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--primary-color)}
+    #tf-monto{width:100%;height:56px;padding:0 14px 0 46px;font-size:1.3rem;font-weight:800;border-radius:14px;border:1.5px solid var(--field-border);background:var(--field-bg);color:var(--text-color);outline:none}
+    #tf-monto:focus{border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(71,133,168,.18)}
+    .tf-limite{font-size:.64rem;font-weight:700;color:var(--muted-text);margin:0 2px 10px;line-height:1.4}
+    .tf-limite b{color:var(--primary-color)}
+    .tf-escanear{display:flex;gap:8px;margin-bottom:10px}
+    .tf-escanear .btn-mini{flex:1;justify-content:center}
+    .tf-recibo{padding:12px;border-radius:14px;background:var(--field-bg);border:1px solid var(--field-border);text-align:left;margin-bottom:12px}
+    .tf-recibo-fila{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:.76rem}
+    .tf-recibo-fila span{color:var(--muted-text);font-weight:600}
+    .tf-recibo-fila b{color:var(--text-color);font-weight:800;text-align:right;word-break:break-all}
+    .tf-recibo-monto{font-size:1.5rem;font-weight:800;color:var(--primary-color);text-align:center;margin:4px 0 8px}
+    .tf-exito-ico{width:54px;height:54px;margin:2px auto 8px;border-radius:50%;display:grid;place-items:center;background:rgba(71,133,168,.16);border:1px solid rgba(71,133,168,.5);color:var(--primary-color);animation:checkPop .35s ease both}
+    .tf-exito-ico svg{width:26px;height:26px}
+    #tf-scan-overlay{position:fixed;inset:0;z-index:9700;background:#05070a;display:none;flex-direction:column}
+    #tf-scan-overlay.visible{display:flex}
+    #tf-scan-video{flex:1;width:100%;object-fit:cover}
+    .tf-scan-marco{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(72vw,300px);aspect-ratio:1;border:3px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 0 0 200vmax rgba(5,7,10,.45);pointer-events:none}
+    .tf-scan-txt{position:absolute;left:0;right:0;top:calc(44% + min(36vw,150px) + 18px);text-align:center;color:#fff;font-size:.8rem;font-weight:700;padding:0 20px}
+    .tf-scan-cerrar{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,20,20,.6);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+    .tf-scan-archivo{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,20,20,.6);color:#fff;font-size:.78rem;font-weight:800;cursor:pointer}
+    .tf-scan-archivo input{position:absolute;inset:0;opacity:0;cursor:pointer}
   </style>
   <script>
     (function(){
@@ -1219,6 +1264,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             Cambiar tema
           </button>
+          <button type="button" class="btn-mini" id="btn-perfil-foto" title="Cambiar foto de perfil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Cambiar foto
+          </button>
+          <input type="file" id="foto-camara" accept="image/*" capture="user" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0">
+          <input type="file" id="foto-galeria" accept="image/*" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0">
         </div>
       </div>
     </div>
@@ -1409,7 +1460,15 @@
           <span class="wallet-label">Saldo disponible</span>
           <div class="wallet-saldo" id="wallet-saldo">S/ 0.00<small>PEN</small></div>
           <div class="wallet-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cuenta BIKAR</span>
+            <button type="button" class="wallet-id-chip" id="wallet-id-chip" title="Copiar mi ID BIKAR">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+              <span id="wallet-id-txt">BK-····-····</span>
+            </button>
+            <span class="wallet-alias"><span id="wallet-alias-txt">Alias: —</span>
+              <button type="button" id="wallet-alias-edit" title="Editar alias" aria-label="Editar alias">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>
+              </button>
+            </span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Protegida</span>
           </div>
         </div>
@@ -1418,6 +1477,21 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Recargar saldo
             <small>Mercado Pago</small>
+          </button>
+          <button type="button" class="wallet-btn" data-wallet="transferir">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+            Transferir
+            <small>QR · ID · alias</small>
+          </button>
+          <button type="button" class="wallet-btn" data-wallet="escanear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            Escanear y pagar
+            <small>QR BIKAR al instante</small>
+          </button>
+          <button type="button" class="wallet-btn" data-wallet="qr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+            Mi QR
+            <small>Para que te paguen</small>
           </button>
           <button type="button" class="wallet-btn" data-wallet="comisiones">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
@@ -1560,6 +1634,146 @@
       </div>
     </div>
   </div>
+  <!-- MI QR BIKAR (recibir transferencias) -->
+  <div id="modal-qr-bikar" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="qr-bikar-titulo">
+    <div class="modal-bikar-dialog modal-pequena" style="text-align:center">
+      <button type="button" class="modal-bikar-cerrar" id="cerrar-qr-bikar" aria-label="Cerrar">×</button>
+      <span class="modal-kicker">BIKAR · Recibir dinero</span>
+      <h2 class="modal-titulo" id="qr-bikar-titulo">Mi QR BIKAR</h2>
+      <div class="modal-bikar-scroll">
+        <p class="modal-instrucciones">Que lo escaneen para transferirte al instante desde otra Billetera BIKAR. También pueden escribir tu ID o tu alias.</p>
+        <div class="qr-bikar-marco"><img id="qr-bikar-img" alt="Mi código QR BIKAR"></div>
+        <div class="qr-bikar-id" id="qr-bikar-id">BK-····-····</div>
+        <div class="qr-bikar-alias" id="qr-bikar-alias"></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn-mini" id="qr-bikar-copiar">Copiar ID</button>
+          <button type="button" class="btn-mini" id="qr-bikar-descargar">Descargar QR</button>
+          <button type="button" class="btn-mini" id="qr-bikar-compartir">Compartir QR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- TRANSFERIR A OTRA BILLETERA BIKAR -->
+  <div id="modal-transferir-bikar" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="tf-titulo">
+    <div class="modal-bikar-dialog modal-pequena">
+      <button type="button" class="modal-bikar-cerrar" id="cerrar-transferir-bikar" aria-label="Cerrar">×</button>
+      <span class="modal-kicker">BIKAR · Enviar dinero</span>
+      <h2 class="modal-titulo" id="tf-titulo">Transferir</h2>
+      <div class="modal-bikar-scroll">
+        <div class="tf-pasos"><span class="tf-paso-dot on" id="tf-dot-1"></span><span class="tf-paso-dot" id="tf-dot-2"></span><span class="tf-paso-dot" id="tf-dot-3"></span></div>
+        <!-- Paso 1: destino -->
+        <div id="tf-paso-1">
+          <label class="favoritos-label" for="tf-destino">ID BIKAR o alias del destinatario</label>
+          <input id="tf-destino" class="favoritos-control" type="text" placeholder="BK-XXXX-XXXX · o alias" autocomplete="off" autocapitalize="characters">
+          <div class="tf-escanear">
+            <button type="button" class="btn-mini" id="tf-btn-escanear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Escanear QR
+            </button>
+          </div>
+          <p id="tf-error-1" class="favoritos-error oculto" role="alert"></p>
+          <button type="button" class="btn-main" id="tf-btn-resolver">Continuar</button>
+        </div>
+        <!-- Paso 2: monto + confirmación -->
+        <div id="tf-paso-2" class="oculto">
+          <div class="tf-destino-card">
+            <span class="tf-destino-avatar" id="tf-dest-avatar">B</span>
+            <span class="tf-destino-txt"><span class="tf-destino-nombre" id="tf-dest-nombre">—</span><span class="tf-destino-id" id="tf-dest-id">—</span></span>
+            <button type="button" class="btn-mini" id="tf-btn-cambiar">Cambiar</button>
+          </div>
+          <label class="favoritos-label" for="tf-monto">Monto a enviar</label>
+          <div class="tf-monto-wrap"><b>S/</b><input id="tf-monto" type="number" min="1" step="0.5" inputmode="decimal" placeholder="0.00"></div>
+          <p class="tf-limite" id="tf-limite"></p>
+          <label class="favoritos-label" for="tf-nota">Nota (opcional)</label>
+          <input id="tf-nota" class="favoritos-control" type="text" maxlength="80" placeholder="Ej: por el almuerzo">
+          <p id="tf-error-2" class="favoritos-error oculto" role="alert"></p>
+          <button type="button" class="btn-main" id="tf-btn-enviar">Confirmar y enviar</button>
+        </div>
+        <!-- Paso 3: comprobante -->
+        <div id="tf-paso-3" class="oculto" style="text-align:center">
+          <div class="tf-exito-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="tf-recibo-monto" id="tf-recibo-monto">S/ 0.00</div>
+          <div class="tf-recibo">
+            <div class="tf-recibo-fila"><span>Para</span><b id="tf-recibo-para">—</b></div>
+            <div class="tf-recibo-fila"><span>ID destino</span><b id="tf-recibo-id">—</b></div>
+            <div class="tf-recibo-fila"><span>Referencia</span><b id="tf-recibo-ref">—</b></div>
+            <div class="tf-recibo-fila"><span>Fecha</span><b id="tf-recibo-fecha">—</b></div>
+            <div class="tf-recibo-fila"><span>Saldo restante</span><b id="tf-recibo-saldo">—</b></div>
+          </div>
+          <button type="button" class="btn-main" id="tf-btn-listo">Listo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ESCÁNER QR (cámara en vivo + foto) -->
+  <div id="tf-scan-overlay" aria-hidden="true">
+    <video id="tf-scan-video" autoplay playsinline muted></video>
+    <div class="tf-scan-marco"></div>
+    <div class="tf-scan-txt">Apunta al QR BIKAR de tu contacto</div>
+    <button type="button" class="tf-scan-cerrar" id="tf-scan-cerrar" aria-label="Cerrar escáner">✕</button>
+    <label class="tf-scan-archivo">Usar una foto del QR<input type="file" id="tf-scan-archivo" accept="image/*"></label>
+  </div>
+  <!-- ALIAS DE LA BILLETERA -->
+  <div id="modal-alias-bikar" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="alias-bikar-titulo">
+    <div class="modal-bikar-dialog modal-pequena">
+      <button type="button" class="modal-bikar-cerrar" id="cerrar-alias-bikar" aria-label="Cerrar">×</button>
+      <span class="modal-kicker">BIKAR · Tu alias</span>
+      <h2 class="modal-titulo" id="alias-bikar-titulo">Alias de mi billetera</h2>
+      <div class="modal-bikar-scroll">
+        <p class="modal-instrucciones">Un nombre fácil para que te transfieran sin escribir tu ID. De 4 a 20 caracteres: letras, números, punto o guion bajo.</p>
+        <input id="alias-bikar-input" class="favoritos-control" type="text" maxlength="20" placeholder="ej: juan.perez" autocomplete="off" autocapitalize="none">
+        <p id="alias-bikar-error" class="favoritos-error oculto" role="alert"></p>
+        <button type="button" class="btn-main" id="alias-bikar-guardar">Guardar alias</button>
+      </div>
+    </div>
+  </div>
+  <!-- DETALLE DE VIAJE DEL HISTORIAL (conductor, placa, fecha y ruta real) -->
+  <div id="modal-detalle-viaje" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="dv-titulo">
+    <div class="modal-bikar-dialog">
+      <button type="button" class="modal-bikar-cerrar" id="cerrar-detalle-viaje" aria-label="Cerrar">×</button>
+      <span class="modal-kicker">BIKAR · Detalle del viaje</span>
+      <h2 class="modal-titulo" id="dv-titulo">Viaje</h2>
+      <div class="modal-bikar-scroll">
+        <div class="perfil-datos" id="dv-datos" style="margin:10px 0"></div>
+        <div class="perfil-seccion-titulo">Ruta real del recorrido</div>
+        <div id="dv-mapa" style="height:240px;border-radius:16px;overflow:hidden;border:1px solid var(--glass-border);background:var(--field-bg)"></div>
+        <p class="favoritos-ayuda" id="dv-nota"></p>
+      </div>
+    </div>
+  </div>
+  <!-- CAMBIAR FOTO DE PERFIL (popup propio, sin alertas del navegador) -->
+  <div id="modal-foto-perfil" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="fp-titulo">
+    <div class="modal-bikar-dialog modal-pequena" style="text-align:center">
+      <button type="button" class="modal-bikar-cerrar" id="fp-cerrar" aria-label="Cerrar">×</button>
+      <span class="modal-kicker">BIKAR · Tu perfil</span>
+      <h2 class="modal-titulo" id="fp-titulo">Cambiar foto de perfil</h2>
+      <div class="modal-bikar-scroll">
+        <div style="position:relative;width:132px;height:132px;margin:12px auto 6px">
+          <img id="fp-preview" alt="Tu foto de perfil" style="width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--primary-color);background:var(--field-bg);box-shadow:0 12px 30px rgba(71,133,168,.35)">
+          <div id="fp-spin" class="oculto" style="position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:rgba(8,14,20,.6)">
+            <span style="width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;display:block;animation:fpSpin 1s linear infinite"></span>
+          </div>
+        </div>
+        <p class="modal-instrucciones" id="fp-estado">Elige cómo quieres actualizar tu foto. Se verá al instante en tu perfil y en tus viajes.</p>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:6px">
+          <button type="button" class="btn-main" id="fp-camara" style="padding:14px 18px">
+            <span style="display:inline-flex;align-items:center;gap:9px;justify-content:center;width:100%">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Tomar foto
+            </span>
+          </button>
+          <button type="button" class="btn-main" id="fp-galeria" style="padding:14px 18px;background:linear-gradient(90deg,#3A6E8C,#4785A8)">
+            <span style="display:inline-flex;align-items:center;gap:9px;justify-content:center;width:100%">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-5-5L5 21"/></svg>
+              Elegir de la galería
+            </span>
+          </button>
+          <button type="button" class="btn-mini" id="fp-cancelar" style="justify-content:center">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>@keyframes fpSpin{to{transform:rotate(360deg)}}</style>
   <div id="toast"><span class="toast-icon">✓</span><span id="toast-text"></span></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -2460,6 +2674,66 @@
     inicializarTema();
     $('btn-theme-toggle').addEventListener('click', alternarTema);
     $('btn-perfil-tema').addEventListener('click', alternarTema);
+    /* ---- Cambiar foto de perfil (cámara o galería, todos los roles) ---- */
+    function abrirPopupFoto() {
+      const prev = $('fp-preview');
+      prev.src = fotoDeUsuario(usuarioActual);
+      $('fp-estado').textContent = 'Elige cómo quieres actualizar tu foto. Se verá al instante en tu perfil y en tus viajes.';
+      $('fp-spin').classList.add('oculto');
+      $('fp-camara').disabled = false; $('fp-galeria').disabled = false;
+      $('modal-foto-perfil').classList.remove('oculto');
+    }
+    function cerrarPopupFoto() { $('modal-foto-perfil').classList.add('oculto'); }
+    $('btn-perfil-foto').addEventListener('click', abrirPopupFoto);
+    $('fp-cerrar').addEventListener('click', cerrarPopupFoto);
+    $('fp-cancelar').addEventListener('click', cerrarPopupFoto);
+    $('modal-foto-perfil').addEventListener('click', (e) => { if (e.target === $('modal-foto-perfil')) cerrarPopupFoto(); });
+    $('fp-camara').addEventListener('click', () => { $('fp-estado').textContent = 'Abriendo la cámara…'; $('foto-camara').click(); });
+    $('fp-galeria').addEventListener('click', () => { $('fp-estado').textContent = 'Abriendo tu galería…'; $('foto-galeria').click(); });
+    async function procesarNuevaFoto(file) {
+      if (!file || !usuarioActual) return;
+      $('fp-spin').classList.remove('oculto');
+      $('fp-camara').disabled = true; $('fp-galeria').disabled = true;
+      $('fp-estado').textContent = 'Procesando tu foto…';
+      const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = e => res(e.target.result); r.onerror = rej; r.readAsDataURL(file); });
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = dataUrl; });
+      const c = document.createElement('canvas'); const MAX = 480;
+      let w = img.width, h = img.height;
+      if (w > h) { if (w > MAX) { h *= MAX / w; w = MAX; } } else { if (h > MAX) { w *= MAX / h; h = MAX; } }
+      c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+      let url = c.toDataURL('image/jpeg', 0.82);
+      try {
+        const ruta = 'perfiles/' + (usuarioActual.numero_documento || usuarioActual.id) + '_' + Date.now() + '.jpg';
+        const up = await db.storage.from('fotos-perfil').upload(ruta, blob, { contentType: 'image/jpeg', upsert: true });
+        if (!up.error) { const pu = db.storage.from('fotos-perfil').getPublicUrl(ruta); url = (pu.data && pu.data.publicUrl) || url; }
+      } catch (e) {}
+      try {
+        const doc = String(usuarioActual.numero_documento || '').trim();
+        let q = db.from('usuarios').update({ foto: url });
+        q = doc ? q.eq('numero_documento', doc) : q.eq('id', usuarioActual.id);
+        await q;
+      } catch (e) {}
+      usuarioActual.foto = url; guardarSesion();
+      fotoHeader.src = url;
+      const g = $('perfil-foto-grande'); if (g) g.src = url;
+      const prev = $('fp-preview'); if (prev) prev.src = url;
+      document.querySelectorAll('[data-avatar-propio]').forEach(im => { im.src = url; });
+      $('fp-spin').classList.add('oculto');
+      $('fp-estado').textContent = '¡Listo! Tu foto se actualizó en tu perfil y en tus viajes ✓';
+      $('fp-camara').disabled = false; $('fp-galeria').disabled = false;
+      mostrarToast('Foto de perfil actualizada ✓');
+      setTimeout(cerrarPopupFoto, 1200);
+    }
+    ['foto-camara','foto-galeria'].forEach(id => $(id).addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!f) { $('fp-estado').textContent = 'No seleccionaste ninguna imagen. Intenta de nuevo.'; return; }
+      procesarNuevaFoto(f).catch(() => {
+        $('fp-spin').classList.add('oculto');
+        $('fp-camara').disabled = false; $('fp-galeria').disabled = false;
+        $('fp-estado').textContent = 'No se pudo procesar esa imagen. Prueba con otra foto (JPG o PNG).';
+      });
+    }));
     /* ============================ ESTADO CONDUCTOR ============================ */
     function inicializarEstadoConductor() {
       const guardado = lsGet(K_ESTADO_CONDUCTOR);
@@ -2932,6 +3206,12 @@
           const grupoPrevio = estadosViajeVistos.get(String(viaje.id));
           const grupoActual = grupoEstadoViaje(est);
           estadosViajeVistos.set(String(viaje.id), grupoActual);
+          try {
+            if (String(viaje.metodo_pago || '').toLowerCase().indexOf('bikar') >= 0 && viaje.estado_pago === 'retenido') {
+              if (esFinalizado && !/cancel/.test(est)) db.rpc('bikar_billetera_confirmar_viaje', { p_viaje_id: String(viaje.id) }).catch(() => {});
+              else if (/cancel|rechaz|anul/.test(est)) db.rpc('bikar_billetera_liberar_viaje', { p_viaje_id: String(viaje.id), p_motivo: 'cancelado' }).then(() => asegurarBilleteraPersona()).catch(() => {});
+            }
+          } catch (e2) {}
           if (grupoPrevio !== undefined && grupoPrevio !== grupoActual) anunciarEstadoViaje(viaje.id, grupoActual, viaje, false);
           const esFinalizado = /finaliz|complet|termin|conclu|cancel|rechaz|anul/.test(est);
           const esPaso1 = ['solicitado', 'buscando', 'pendiente'].includes(est);
@@ -3029,6 +3309,7 @@
       if (error) { mostrarToast('No se pudo cancelar: ' + error.message, '!'); return; }
       mostrarToast('Viaje cancelado', '✓');
       estadosViajeVistos.set(String(v.id), 'cancelado');
+      try { if (String(v.metodo_pago || '').toLowerCase().indexOf('bikar') >= 0) { await db.rpc('bikar_billetera_liberar_viaje', { p_viaje_id: String(v.id), p_motivo: 'cancelado por el pasajero' }); asegurarBilleteraPersona(); mostrarToast('Saldo devuelto a tu Billetera BIKAR ✓'); } } catch (e) {}
       huboViajeActivo = false;
       viajeActivoPasajero = null;
       await verificarViajeEnProgresoUsuario();
@@ -3179,6 +3460,7 @@
           renderizarConductorInactivo();
         }
         await verificarViajeEnProgresoUsuario();
+        revisarDocumentosConductor();
       } else {
         modoActual = 'pasajero';
         uiConductor.classList.add('oculto');
@@ -3196,6 +3478,14 @@
       }
       actualizarChipUsuario();
       cargarRolesDisponibles();   /* prepara los botones «Navegar como…» de las otras cuentas del DNI */
+      suscribirBilleteraRT();     /* aviso en vivo de transferencias recibidas */
+      leerEnlaceTransferencia();
+      asegurarBilleteraPersona().then(() => {
+        if (pendienteTransferencia) {
+          const destinoQr = pendienteTransferencia; pendienteTransferencia = null;
+          setTimeout(() => abrirTransferirBikar(destinoQr), 700);
+        }
+      });
     }
     /* ============================ MENÚ DE PERFIL ============================ */
     /* ============================ PERIODO DE GRATUIDAD ============================ */
@@ -3298,6 +3588,39 @@
       if (menuPerfil.contains(e.target) || perfilSuperior.contains(e.target)) return;
       cerrarMenuPerfil();
     });
+    /* ============================ VENCIMIENTOS DE DOCUMENTOS (conductor) ============================ */
+    let vencimientosDocs = [];
+    function calcularVencimientos(doc) {
+      const lista = []; if (!doc) return lista;
+      const hoy = new Date();
+      const sumar = (f, meses) => { const d = new Date(f); d.setMonth(d.getMonth() + meses); return d; };
+      const dias = (d) => Math.ceil((d - hoy) / 86400000);
+      if (doc.antecedente_policial) {
+        const base = doc.antecedente_fecha || doc.created_at;
+        if (base) { const v = sumar(base, 6); const dl = dias(v);
+          lista.push({ nombre: 'Antecedentes policiales', vence: v, dias: dl,ciclo: 'cada 6 meses', aviso: dl <= 8 }); }
+      }
+      if (doc.soat_fecha_emision) { const v = sumar(doc.soat_fecha_emision + 'T12:00:00', 12); const dl = dias(v);
+        lista.push({ nombre: 'SOAT', vence: v, dias: dl, ciclo: 'anual', aviso: dl <= 8 }); }
+      if (doc.requiere_revision_tecnica && doc.revision_fecha_emision) { const v = sumar(doc.revision_fecha_emision + 'T12:00:00', 12); const dl = dias(v);
+        lista.push({ nombre: 'Revisión técnica', vence: v, dias: dl, ciclo: 'anual', aviso: dl <= 8 }); }
+      return lista;
+    }
+    async function revisarDocumentosConductor() {
+      try {
+        if (!db || !usuarioActual || String(usuarioActual.tipo_usuario).toLowerCase() !== 'conductor') return;
+        let filas = await consultarFilas('documentos_conductor', '*', 'usuario_id', usuarioActual.id);
+        if (!filas.length) { const cid = await resolverConductorId(usuarioActual); if (cid != null) filas = await consultarFilas('documentos_conductor', '*', 'conductor_id', cid); }
+        const doc = filas.sort((a,b)=>Number(b.id||0)-Number(a.id||0))[0];
+        vencimientosDocs = calcularVencimientos(doc);
+        const urgentes = vencimientosDocs.filter(x => x.aviso);
+        if (urgentes.length) {
+          const txt = urgentes.map(x => x.nombre + (x.dias < 0 ? ' VENCIDO' : ' vence en ' + x.dias + ' días')).join(' · ');
+          mostrarToast('📄 Renueva: ' + txt, '!');
+          notificarSistema('📄 Documentos por renovar', txt, { tag: 'bikar-docs', forzar: false });
+        }
+      } catch (e) {}
+    }
     /* ============================ CAMBIO DE ROL (mismo DNI) ============================
        Debajo de «Cerrar sesión» se muestra un botón grande por cada OTRO rol que el
        usuario tenga creado en INICIO (pasajero / conductor / comercio con el mismo
@@ -3380,16 +3703,18 @@
       const saldo = Number((usuarioActual || {}).saldo_billetera);
       const valor = $('wallet-saldo');
       if (valor) {
-        valor.innerHTML = formatoMoneda(isFinite(saldo) && saldo > 0 ? saldo : 0) + '<small>PEN</small>';
+        valor.innerHTML = fmtSaldo(isFinite(saldo) && saldo > 0 ? saldo : 0) + '<small>PEN</small>';
       }
       modal.classList.remove('oculto');
       cargarMovimientosBilletera();
+      pintarIdentidadBilletera();
+      asegurarBilleteraPersona();   /* ID, alias y saldo frescos de la billetera única */
       // Saldo fresco desde la base de datos (por si el webhook acreditó una recarga)
       filaUsuarioPorId(usuarioActual).then((f) => {
         if (f && f.saldo_billetera != null && usuarioActual) {
           usuarioActual.saldo_billetera = Number(f.saldo_billetera);
           guardarSesion();
-          if (valor) valor.innerHTML = formatoMoneda(Number(f.saldo_billetera)) + '<small>PEN</small>';
+          if (valor) valor.innerHTML = fmtSaldo(Number(f.saldo_billetera)) + '<small>PEN</small>';
         }
       }).catch(() => {});
     }
@@ -3401,8 +3726,10 @@
       const cont = $('wallet-movimientos');
       if (!cont || !db || !usuarioActual || usuarioActual.id == null) return;
       try {
-        const { data, error } = await db.from('billetera_movimientos').select('*')
-          .eq('usuario_id', String(usuarioActual.id)).order('id', { ascending: false }).limit(12);
+        const docPersona = String(usuarioActual.numero_documento || '').trim();
+        let consulta = db.from('billetera_movimientos').select('*');
+        consulta = docPersona ? consulta.eq('documento', docPersona) : consulta.eq('usuario_id', String(usuarioActual.id));
+        const { data, error } = await consulta.order('id', { ascending: false }).limit(12);
         if (error || !data || !data.length) return;   // conserva el estado vacío
         const icoIn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>';
         const icoOut = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l2-6h10l2 6h2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>';
@@ -3412,7 +3739,11 @@
           const monto = Number(m.monto) || 0;
           const ingreso = monto >= 0;
           const tit = m.tipo === 'recarga' ? 'Recarga · Mercado Pago'
-            : (m.tipo === 'pago_viaje' ? 'Pago de viaje' + (m.viaje_id ? ' #' + m.viaje_id : '') : 'Movimiento');
+            : (m.tipo === 'pago_viaje' ? ((Number(m.monto) > 0 ? 'Cobro de viaje' : 'Pago de viaje') + (m.viaje_id ? ' #' + m.viaje_id : ''))
+            : (m.tipo === 'retencion' ? 'Retención de viaje' + (m.viaje_id ? ' #' + m.viaje_id : '')
+            : (m.tipo === 'reembolso' ? 'Reembolso de viaje' + (m.viaje_id ? ' #' + m.viaje_id : '')
+            : (m.tipo === 'transferencia_recibida' ? 'Transferencia recibida'
+            : (m.tipo === 'transferencia_enviada' ? 'Transferencia enviada' : 'Movimiento')))));
           const f = m.created_at ? new Date(m.created_at) : null;
           const sub = (f && !isNaN(f) ? textoFecha(f) : 'Sin fecha') + (m.mp_payment_id ? ' · MP ' + m.mp_payment_id : '');
           const est = String(m.estado || 'pendiente').toLowerCase();
@@ -3436,7 +3767,7 @@
     }
     function abrirRecargaBikar() {
       montoRecargaBikar = 20;
-      $('recarga-saldo-actual').textContent = formatoMoneda(Number((usuarioActual || {}).saldo_billetera || 0));
+      $('recarga-saldo-actual').textContent = fmtSaldo(Number((usuarioActual || {}).saldo_billetera || 0));
       $('recarga-monto-custom').value = '';
       $('recarga-error').classList.add('oculto');
       const btn = $('btn-pagar-recarga');
@@ -3489,6 +3820,348 @@
         btn.disabled = false; btn.textContent = 'Pagar con Mercado Pago';
       }
     });
+    /* ============================ DESBLOQUEO POR ROSTRO AL ABRIR ============================ */
+    let promesaMotorRostro = null;
+    function cargarMotorRostro() {
+      if (window.BikarVerificacionGratis) return Promise.resolve();
+      if (!promesaMotorRostro) promesaMotorRostro = new Promise((res, rej) => {
+        const sc = document.createElement('script'); sc.src = 'verificacion-gratis.js';
+        sc.onload = () => window.BikarVerificacionGratis ? res() : rej(new Error('motor'));
+        sc.onerror = () => { promesaMotorRostro = null; rej(new Error('sin motor')); };
+        document.head.appendChild(sc);
+      });
+      return promesaMotorRostro;
+    }
+    async function desbloqueoRostro(usuario) {
+      try { if (sessionStorage.getItem('bikar_face_ok') === '1') return true; } catch (e) { return true; }
+      const est = String(usuario.kyc_gratis_estado || '').toLowerCase();
+      if (!usuario.kyc_gratis_selfie && est !== 'aprobado' && est !== 'revision') return true; // aún no verificado: puerta en INICIO
+      try {
+        await cargarMotorRostro();
+        const ok = await window.BikarVerificacionGratis.abrir({ usuario: usuario, supabase: db, modo: 'rostro' });
+        if (ok) { try { sessionStorage.setItem('bikar_face_ok', '1'); localStorage.removeItem('bikar_bloqueo_rostro'); } catch (e) {} return true; }
+        try { localStorage.setItem('bikar_bloqueo_rostro', '1'); } catch (e) {}
+        window.location.href = 'index.html'; return false;
+      } catch (e) { mostrarToast('Verificación de rostro no disponible: sube verificacion-gratis.js', '!'); return true; }
+    }
+    /* ============================ BILLETERA P2P: ID · ALIAS · QR · TRANSFERENCIAS ============================ */
+    const fmtSaldo = (n) => 'S/ ' + (Number(n) || 0).toFixed(2);
+    const urlQrBase = () => (location.protocol.indexOf('http') === 0 ? urlAppBase() : 'https://cazcadena-cmd.github.io/BIKAR/app.html');
+    let billeteraPersona = null, canalBilleteraRT = null, pendienteTransferencia = null;
+    let tfDestino = null, tfRef = '', tfQrDataUrl = '';
+    async function invokeBikar(accion, extra) {
+      if (!db) throw new Error('Sin conexión con el servidor.');
+      const { data, error } = await db.functions.invoke('bikar-transfer', { body: Object.assign({ accion: accion }, extra || {}) });
+      if (error) {
+        let msg = error.message || 'No se pudo completar la operación';
+        try { const c = await error.context.json(); if (c && c.error) msg = c.error; } catch (e2) {}
+        throw new Error(msg);
+      }
+      return data;
+    }
+    function pintarSaldoBilletera() {
+      const s = Number((usuarioActual || {}).saldo_billetera || 0);
+      const v = $('wallet-saldo'); if (v) v.innerHTML = fmtSaldo(s) + '<small>PEN</small>';
+      const r = $('recarga-saldo-actual'); if (r) r.textContent = fmtSaldo(s);
+      const mp = $('mp-bikar-sub'); if (mp) mp.textContent = 'Saldo ' + fmtSaldo(s);
+    }
+    function pintarIdentidadBilletera() {
+      const id = billeteraPersona && billeteraPersona.bikar_id ? billeteraPersona.bikar_id : 'BK-····-····';
+      const alias = billeteraPersona && billeteraPersona.alias ? billeteraPersona.alias : '';
+      const t = $('wallet-id-txt'); if (t) t.textContent = id;
+      const a = $('wallet-alias-txt'); if (a) a.textContent = alias ? ('Alias: ' + alias) : 'Alias: —';
+      const qi = $('qr-bikar-id'); if (qi) qi.textContent = id;
+      const qa = $('qr-bikar-alias'); if (qa) qa.textContent = alias ? ('alias: ' + alias) : 'Sin alias aún · créalo con el lápiz';
+    }
+    async function asegurarBilleteraPersona() {
+      try {
+        const d = await invokeBikar('mi_billetera');
+        billeteraPersona = d;
+        if (usuarioActual && d && d.saldo != null) { usuarioActual.saldo_billetera = Number(d.saldo); guardarSesion(); }
+        pintarIdentidadBilletera(); pintarSaldoBilletera();
+        return d;
+      } catch (e) { return null; }   /* la función aún no desplegada: la app sigue funcionando */
+    }
+    async function copiarAlPortapapeles(txt, okMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(txt);
+        else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+        mostrarToast(okMsg || 'Copiado');
+      } catch (e) { mostrarToast('No se pudo copiar', '!'); }
+    }
+    $('wallet-id-chip').addEventListener('click', () => {
+      if (!billeteraPersona) { mostrarToast('Configura la función bikar-transfer para obtener tu ID', '!'); return; }
+      copiarAlPortapapeles(billeteraPersona.bikar_id, 'ID BIKAR copiado');
+    });
+    /* ---- Mi QR (librería cargada solo al usarla) ---- */
+    let promesaQrLib = null;
+    function cargarQrLib() {
+      if (window.qrcode) return Promise.resolve();
+      if (!promesaQrLib) promesaQrLib = new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+        s.onload = res; s.onerror = () => { const s2 = document.createElement('script'); s2.src = 'https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js'; s2.onload = res; s2.onerror = () => { promesaQrLib = null; rej(new Error('No se pudo cargar el generador de QR')); }; document.head.appendChild(s2); };
+        document.head.appendChild(s);
+      });
+      return promesaQrLib;
+    }
+    async function abrirQrBikar() {
+      if (!billeteraPersona) await asegurarBilleteraPersona();
+      if (!billeteraPersona) { mostrarToast('Despliega la función bikar-transfer (ver guía) para tu QR', '!'); return; }
+      pintarIdentidadBilletera();
+      $('modal-qr-bikar').classList.remove('oculto');
+      try {
+        await cargarQrLib();
+        const enlace = urlQrBase() + '?bikar_transfer=' + encodeURIComponent(billeteraPersona.bikar_id);
+        const qr = window.qrcode(0, 'H'); qr.addData(enlace); qr.make();
+        const n = qr.getModuleCount(), cel = 10, margen = 4, lado = (n + margen * 2) * cel;
+        const c = document.createElement('canvas'); c.width = lado; c.height = lado;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, lado, lado);
+        ctx.fillStyle = '#121212';
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) ctx.fillRect((x + margen) * cel, (y + margen) * cel, cel, cel);
+        tfQrDataUrl = c.toDataURL('image/png');
+        $('qr-bikar-img').src = tfQrDataUrl;
+      } catch (e) { mostrarToast(e.message || 'No se pudo generar el QR', '!'); }
+    }
+    $('cerrar-qr-bikar').addEventListener('click', () => $('modal-qr-bikar').classList.add('oculto'));
+    $('modal-qr-bikar').addEventListener('click', (e) => { if (e.target === $('modal-qr-bikar')) $('modal-qr-bikar').classList.add('oculto'); });
+    $('qr-bikar-copiar').addEventListener('click', () => { if (billeteraPersona) copiarAlPortapapeles(billeteraPersona.bikar_id, 'ID BIKAR copiado'); });
+    $('qr-bikar-compartir').addEventListener('click', async () => {
+      if (!tfQrDataUrl || !billeteraPersona) return;
+      try {
+        const blob = await (await fetch(tfQrDataUrl)).blob();
+        const file = new File([blob], 'bikar-qr.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Mi QR BIKAR', text: 'Págame a mi Billetera BIKAR: ' + billeteraPersona.bikar_id }); return; }
+      } catch (e) {}
+      copiarAlPortapapeles(urlQrBase() + '?bikar_transfer=' + billeteraPersona.bikar_id, 'Enlace de pago copiado ✓');
+    });
+    $('qr-bikar-descargar').addEventListener('click', () => {
+      if (!tfQrDataUrl || !billeteraPersona) return;
+      const a = document.createElement('a'); a.href = tfQrDataUrl; a.download = 'bikar-qr-' + billeteraPersona.bikar_id + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    /* ---- Alias ---- */
+    $('wallet-alias-edit').addEventListener('click', () => {
+      $('alias-bikar-input').value = (billeteraPersona && billeteraPersona.alias) || '';
+      $('alias-bikar-error').classList.add('oculto');
+      $('modal-alias-bikar').classList.remove('oculto');
+      setTimeout(() => $('alias-bikar-input').focus(), 80);
+    });
+    $('cerrar-alias-bikar').addEventListener('click', () => $('modal-alias-bikar').classList.add('oculto'));
+    $('modal-alias-bikar').addEventListener('click', (e) => { if (e.target === $('modal-alias-bikar')) $('modal-alias-bikar').classList.add('oculto'); });
+    $('alias-bikar-guardar').addEventListener('click', async () => {
+      const err = $('alias-bikar-error'); const b = $('alias-bikar-guardar');
+      const alias = $('alias-bikar-input').value.trim().toLowerCase();
+      const fallo = (t) => { err.textContent = t; err.classList.remove('oculto'); };
+      if (!/^[a-z0-9._]{4,20}$/.test(alias)) return fallo('Usa 4–20 caracteres: letras, números, punto o guion bajo.');
+      b.disabled = true; b.textContent = 'Guardando…';
+      try {
+        const d = await invokeBikar('alias', { alias: alias });
+        if (billeteraPersona) billeteraPersona.alias = d.alias;
+        pintarIdentidadBilletera();
+        $('modal-alias-bikar').classList.add('oculto');
+        mostrarToast('Alias guardado: ' + d.alias);
+      } catch (e) { fallo(e.message); }
+      b.disabled = false; b.textContent = 'Guardar alias';
+    });
+    /* ---- Transferir: pasos ---- */
+    function tfPaso(n) {
+      [1, 2, 3].forEach((i) => {
+        $('tf-paso-' + i).classList.toggle('oculto', i !== n);
+        $('tf-dot-' + i).classList.toggle('on', i <= n);
+      });
+    }
+    function abrirTransferirBikar(prefill) {
+      if (!usuarioActual) { mostrarToast('Inicia sesión para transferir', '!'); return; }
+      tfDestino = null; tfRef = '';
+      $('tf-destino').value = prefill || '';
+      $('tf-monto').value = ''; $('tf-nota').value = '';
+      $('tf-error-1').classList.add('oculto'); $('tf-error-2').classList.add('oculto');
+      tfPaso(1);
+      $('modal-transferir-bikar').classList.remove('oculto');
+      asegurarBilleteraPersona();
+      if (prefill) setTimeout(resolverDestinoTf, 150);
+      else setTimeout(() => $('tf-destino').focus(), 120);
+    }
+    function cerrarTransferirBikar() { $('modal-transferir-bikar').classList.add('oculto'); pararScanQr(); }
+    $('cerrar-transferir-bikar').addEventListener('click', cerrarTransferirBikar);
+    $('modal-transferir-bikar').addEventListener('click', (e) => { if (e.target === $('modal-transferir-bikar')) cerrarTransferirBikar(); });
+    $('tf-btn-listo').addEventListener('click', cerrarTransferirBikar);
+    $('tf-btn-cambiar').addEventListener('click', () => { tfDestino = null; tfPaso(1); });
+    async function resolverDestinoTf() {
+      const err = $('tf-error-1'); const b = $('tf-btn-resolver');
+      const q = $('tf-destino').value.trim();
+      const fallo = (t) => { err.textContent = t; err.classList.remove('oculto'); };
+      if (!q) return fallo('Escribe un ID BIKAR o alias, o escanea su QR.');
+      b.disabled = true; b.textContent = 'Buscando…';
+      try {
+        const d = await invokeBikar('resolver', { destino: q });
+        if (d.propio) { fallo('Ese es TU propio QR/ID. Elige a otra persona.'); b.disabled = false; b.textContent = 'Continuar'; return; }
+        tfDestino = d;
+        tfRef = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('tf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+        $('tf-dest-nombre').textContent = d.nombre;
+        $('tf-dest-id').textContent = d.bikar_id + (d.alias ? ' · ' + d.alias : '');
+        $('tf-dest-avatar').textContent = (d.nombre || 'B').trim().charAt(0).toUpperCase();
+        const saldo = Number((usuarioActual || {}).saldo_billetera || 0);
+        $('tf-limite').innerHTML = 'Disponible: <b>' + fmtSaldo(saldo) + '</b> · Mínimo S/ 1 · Tope diario S/ 500 · Máx. del destinatario S/ 2,000';
+        err.classList.add('oculto');
+        tfPaso(2);
+        setTimeout(() => $('tf-monto').focus(), 120);
+      } catch (e) { fallo(e.message); }
+      b.disabled = false; b.textContent = 'Continuar';
+    }
+    $('tf-btn-resolver').addEventListener('click', resolverDestinoTf);
+    $('tf-destino').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); resolverDestinoTf(); } });
+    $('tf-btn-enviar').addEventListener('click', async () => {
+      const err = $('tf-error-2'); const b = $('tf-btn-enviar');
+      const fallo = (t) => { err.textContent = t; err.classList.remove('oculto'); };
+      const monto = Math.round(Number($('tf-monto').value) * 100) / 100;
+      const saldo = Number((usuarioActual || {}).saldo_billetera || 0);
+      if (!tfDestino) { tfPaso(1); return; }
+      if (!isFinite(monto) || monto < 1) return fallo('El monto mínimo es S/ 1.00.');
+      if (monto > saldo) return fallo('Saldo insuficiente. Disponible: ' + fmtSaldo(saldo));
+      err.classList.add('oculto');
+      b.disabled = true; b.textContent = 'Enviando…';
+      try {
+        const d = await invokeBikar('enviar', { destino: tfDestino.bikar_id, monto: monto, nota: $('tf-nota').value.trim(), ref: tfRef });
+        if (usuarioActual) { usuarioActual.saldo_billetera = Number(d.saldo); guardarSesion(); }
+        if (billeteraPersona) billeteraPersona.saldo = Number(d.saldo);
+        pintarSaldoBilletera();
+        $('tf-recibo-monto').textContent = fmtSaldo(monto);
+        $('tf-recibo-para').textContent = d.receptor || tfDestino.nombre;
+        $('tf-recibo-id').textContent = d.bikar_id || tfDestino.bikar_id;
+        $('tf-recibo-ref').textContent = String(d.referencia || tfRef).slice(0, 13).toUpperCase();
+        $('tf-recibo-fecha').textContent = new Date().toLocaleString('es-PE', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        $('tf-recibo-saldo').textContent = fmtSaldo(d.saldo);
+        tfPaso(3);
+        sonidoNuevoViaje(1);
+        cargarMovimientosBilletera();
+      } catch (e) { fallo(e.message); }
+      b.disabled = false; b.textContent = 'Confirmar y enviar';
+    });
+    /* ---- Escáner QR: cámara (BarcodeDetector o jsQR) + foto ---- */
+    let scanStream = null, scanTimer = null, scanDetector = null, promesaJsQr = null;
+    function cargarJsQr() {
+      if (window.jsQR) return Promise.resolve();
+      if (!promesaJsQr) promesaJsQr = new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+        s.onload = res; s.onerror = () => { promesaJsQr = null; rej(new Error('No se pudo cargar el lector de QR')); };
+        document.head.appendChild(s);
+      });
+      return promesaJsQr;
+    }
+    function textoQrADestino(txt) {
+      var t = String(txt || '').trim();
+      if (/^BIKAR:/i.test(t)) t = t.slice(6).trim();
+      try { const u = new URL(t); const p = u.searchParams.get('bikar_transfer'); if (p) return p; } catch (e) {}
+      const m = t.match(/BK-[A-Z0-9]{4}-[A-Z0-9]{4}/i); if (m) return m[0].toUpperCase();
+      if (/^[a-z0-9._]{4,20}$/i.test(t)) return t.toLowerCase();
+      return '';
+    }
+    function manejarQrLeido(txt) {
+      const destino = textoQrADestino(txt);
+      if (!destino) {
+        const esUrl = /^https?:\/\//i.test(String(txt || ''));
+        mostrarToast(esUrl ? 'Ese QR es de otra app (Yape/Nequi/banco). BIKAR transfiere entre billeteras BIKAR: usa el QR BIKAR de tu contacto.' : 'Ese QR no es de Billetera BIKAR. Pide el QR BIKAR o escribe su ID/alias.', '!');
+        return;
+      }
+      pararScanQr();
+      $('modal-transferir-bikar').classList.remove('oculto');
+      $('tf-destino').value = destino;
+      tfPaso(1);
+      resolverDestinoTf();
+    }
+    async function iniciarScanQr() {
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } } });
+        $('tf-scan-overlay').classList.add('visible');
+        const video = $('tf-scan-video');
+        video.srcObject = scanStream;
+        await video.play().catch(() => {});
+        if ('BarcodeDetector' in window) {
+          try { scanDetector = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { scanDetector = null; }
+        }
+        if (!scanDetector) await cargarJsQr();
+        const canvas = document.createElement('canvas');
+        scanTimer = setInterval(async () => {
+          try {
+            if (!video.videoWidth) return;
+            if (scanDetector) {
+              const codes = await scanDetector.detect(video);
+              if (codes && codes.length) manejarQrLeido(codes[0].rawValue);
+            } else {
+              const sw = video.videoWidth, sh = video.videoHeight;
+              const cw = Math.round(sw * 0.7), ch = Math.round(sh * 0.7);
+              canvas.width = 900; canvas.height = Math.round(900 * ch / cw);
+              const ctx = canvas.getContext('2d'); ctx.drawImage(video, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, canvas.width, canvas.height);
+              const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const code = window.jsQR(img.data, img.width, img.height);
+              if (code && code.data) manejarQrLeido(code.data);
+            }
+          } catch (e) {}
+        }, 350);
+      } catch (e) {
+        mostrarToast('No se pudo abrir la cámara. Usa "foto del QR" o escribe el ID.', '!');
+        pararScanQr();
+      }
+    }
+    function pararScanQr() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (scanStream) { scanStream.getTracks().forEach((t) => t.stop()); scanStream = null; }
+      scanDetector = null;
+      $('tf-scan-overlay').classList.remove('visible');
+    }
+    $('tf-btn-escanear').addEventListener('click', iniciarScanQr);
+    $('tf-scan-cerrar').addEventListener('click', pararScanQr);
+    $('tf-scan-archivo').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const img = new Image();
+        img.onload = async () => {
+          try {
+            await cargarJsQr();
+            const c = document.createElement('canvas');
+            const k = Math.min(1, 1200 / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
+            const code = window.jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+            if (code && code.data) manejarQrLeido(code.data);
+            else mostrarToast('No se encontró un QR en la imagen', '!');
+          } catch (e2) { mostrarToast(e2.message || 'No se pudo leer la imagen', '!'); }
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    /* ---- Tiempo real: dinero recibido ---- */
+    function suscribirBilleteraRT() {
+      if (!db || !usuarioActual || canalBilleteraRT) return;
+      const doc = String(usuarioActual.numero_documento || '').trim();
+      const filtro = doc ? ('documento=eq.' + doc) : ('usuario_id=eq.' + usuarioActual.id);
+      try {
+        canalBilleteraRT = db.channel('billetera-' + usuarioActual.id)
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'billetera_movimientos', filter: filtro }, (p) => {
+            const m = p.new || {};
+            if (m.tipo === 'transferencia_recibida') {
+              sonidoNuevoViaje(1);
+              mostrarToast('💸 Recibiste ' + fmtSaldo(Math.abs(Number(m.monto) || 0)) + ' en tu Billetera BIKAR');
+              asegurarBilleteraPersona();
+              if (!$('modal-billetera-bikar').classList.contains('oculto')) cargarMovimientosBilletera();
+            }
+          }).subscribe();
+      } catch (e) {}
+    }
+    function leerEnlaceTransferencia() {
+      try {
+        const qs = new URLSearchParams(location.search);
+        const v = qs.get('bikar_transfer');
+        if (v) { pendienteTransferencia = v; history.replaceState(null, '', location.pathname); }
+      } catch (e) {}
+    }
     $('menu-item-billetera').addEventListener('click', () => { cerrarMenuPerfil(); abrirBilleteraBikar(); });
     $('btn-perfil-billetera').addEventListener('click', () => { modalPerfil.classList.add('oculto'); abrirBilleteraBikar(); });
     $('cerrar-billetera-bikar').addEventListener('click', cerrarBilleteraBikar);
@@ -3498,6 +4171,9 @@
       b.addEventListener('click', () => {
         const accion = b.dataset.wallet;
         if (accion === 'recargar') { abrirRecargaBikar(); return; }
+        if (accion === 'transferir') { abrirTransferirBikar(); return; }
+        if (accion === 'qr') { abrirQrBikar(); return; }
+        if (accion === 'escanear') { abrirTransferirBikar(); setTimeout(iniciarScanQr, 250); return; }
         mostrarToast('El pago de comisiones se habilitará próximamente', 'i');
       });
     });
@@ -3513,7 +4189,7 @@
         }
       } catch (e) {}
       try { await desactivarPush(); } catch (e) {}
-      try { localStorage.removeItem(K_SESION); } catch (e) {}
+      try { localStorage.removeItem(K_SESION); sessionStorage.removeItem('bikar_face_ok'); } catch (e) {}
       usuarioActual = null;
       documentacionVehiculo = null;
       claveServicioConductor = null;
@@ -3562,13 +4238,15 @@
       politicas_aceptadas:'Políticas aceptadas', acepto_politicas:'Políticas aceptadas', acepta_politicas:'Políticas aceptadas',
       politica_aceptada:'Políticas aceptadas', terminos_aceptados:'Términos aceptados', acepto_terminos:'Términos aceptados',
       fecha_aceptacion_politicas:'Fecha de aceptación de políticas', tipo_documento:'Tipo de documento', numero_documento:'N° de documento',
-      created_at:'Fecha de registro', creado_en:'Fecha de registro', fecha_registro:'Fecha de registro'
+      created_at:'Fecha de registro', creado_en:'Fecha de registro', fecha_registro:'Fecha de registro',
+      kyc_gratis_score:'KYC Score', kyc_gratis_fecha:'KYC Fecha'
     };
     const OCULTAS = [
       'id', 'auth_user_id', 'conductor_id', 'usuario_id', 'user_id', 'id_usuario', 'id_conductor',
       'authuserid', 'conductorid', 'usuarioid', 'pass', 'password', 'contrasena', 'contraseña',
       'clave', 'token', 'hash', 'foto', 'foto_url', 'avatar', 'imagen', 'foto_perfil', 'docvehiculo',
-      'conductor_activo', 'ultima_conexion', 'recibe_push', 'cancelado_por', 'cancelado_en'
+      'conductor_activo', 'ultima_conexion', 'recibe_push', 'cancelado_por', 'cancelado_en',
+      'kyc_gratis_estado', 'kyc_gratis_selfie'
     ];
     function valorLegible(clave, valor) {
       if (/^(politicas?_aceptadas?|acepto_politicas|acepta_politicas|terminos_aceptados|acepto_terminos)$/i.test(String(clave))) return 'Sí';
@@ -3663,6 +4341,16 @@
         const datosDoc = Object.assign({}, doc);
         delete datosDoc.tipo_servicio;
         extra.appendChild(construirGrupo('Datos del vehículo', datosDoc));
+        if (vencimientosDocs.length) {
+          const t = document.createElement('div'); t.className = 'perfil-seccion-titulo'; t.textContent = 'Vencimientos de documentos';
+          const box = document.createElement('div'); box.className = 'perfil-datos';
+          box.innerHTML = vencimientosDocs.map(x => {
+            const col = x.dias < 0 ? '#ef4444' : (x.dias <= 8 ? '#f59e0b' : 'var(--primary-color)');
+            const est = x.dias < 0 ? 'VENCIDO' : (x.dias <= 8 ? 'Renovar en ' + x.dias + ' días' : 'Vigente');
+            return '<div class="perfil-dato"><span class="perfil-dato-label">' + x.nombre + '</span><span class="perfil-dato-valor" style="color:' + col + '">' + est + '<small style="display:block;color:var(--muted-text);font-weight:600">Hasta ' + x.vence.toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'}) + '</small></span></div>';
+          }).join('');
+          extra.appendChild(t); extra.appendChild(box);
+        }
       }
       if (esCond) {
         const activosBeneficios = BENEFICIOS_CATALOGO.filter(([k]) => beneficiosConductor[k] === true);
@@ -3885,6 +4573,9 @@
           card.addEventListener('click', () => {
             window.location.href = 'viaje.html?id=' + v.id + '&rol=' + (modoActual === 'conductor' ? 'conductor' : 'pasajero');
           });
+        } else {
+          card.title = 'Ver detalle del viaje';
+          card.addEventListener('click', () => abrirDetalleViaje(v));
         }
         cont.appendChild(card);
       });
@@ -4090,6 +4781,66 @@
         boton.disabled = false;
       }
     }
+    let dvMapa = null, dvDirs = null;
+    async function abrirDetalleViaje(v) {
+      $('modal-detalle-viaje').classList.remove('oculto');
+      $('dv-titulo').textContent = 'Viaje #' + (v.id != null ? v.id : '—');
+      const fecha = fechaDeViaje(v);
+      const filas = [
+        ['Fecha y hora', fecha ? textoFecha(fecha) : 'Sin fecha'],
+        ['Servicio', v.nombre_servicio || v.tipo_servicio || 'Servicio'],
+        ['Estado', String(v.estado || '—')],
+        ['Tarifa', formatoMoneda(v.tarifa || 0)],
+        ['Método de pago', (String(v.metodo_pago || '').indexOf('bikar') >= 0 ? 'Billetera BIKAR' : (v.metodo_pago || '—'))],
+        ['Origen', v.origen_nombre || '—'],
+        ['Destino', v.destino_nombre || '—']
+      ];
+      $('dv-datos').innerHTML = filas.map(f => '<div class="perfil-dato"><span class="perfil-dato-label">' + esc(f[0]) + '</span><span class="perfil-dato-valor">' + esc(f[1]) + '</span></div>').join('') +
+        '<div class="perfil-dato"><span class="perfil-dato-label">Conductor</span><span class="perfil-dato-valor" id="dv-conductor">Buscando…</span></div>' +
+        '<div class="perfil-dato"><span class="perfil-dato-label">Placa</span><span class="perfil-dato-valor" id="dv-placa">…</span></div>';
+      $('dv-nota').textContent = '';
+      (async () => {
+        try {
+          let uid = null, placa = '';
+          if (v.conductor_id != null) {
+            const cond = masReciente(await consultarFilas('conductores', '*', 'id', v.conductor_id));
+            uid = cond ? cond.usuario_id : v.conductor_id;
+            const veh = masReciente(await consultarFilas('vehiculos', '*', 'conductor_id', v.conductor_id));
+            const doc = masReciente(await consultarFilas('documentos_conductor', '*', 'conductor_id', v.conductor_id));
+            placa = (veh && veh.placa) || (doc && doc.placa) || '';
+            if (!uid && doc) uid = doc.usuario_id;
+          }
+          const u = uid != null ? masReciente(await consultarFilas('usuarios', '*', 'id', uid)) : null;
+          const el = $('dv-conductor'); if (el) el.textContent = u ? nombreUsuario(u) : 'No registrado';
+          const ep = $('dv-placa'); if (ep) ep.textContent = placa ? String(placa).toUpperCase() : 'No registrada';
+        } catch (e) { const el = $('dv-conductor'); if (el) el.textContent = 'No disponible'; }
+      })();
+      setTimeout(() => {
+        try {
+          if (!(window.google && google.maps)) { $('dv-nota').textContent = 'El mapa no está disponible sin conexión.'; return; }
+          const o = (v.origen_lat != null) ? { lat: Number(v.origen_lat), lng: Number(v.origen_lon != null ? v.origen_lon : v.origen_lng) } : null;
+          const d = (v.destino_lat != null) ? { lat: Number(v.destino_lat), lng: Number(v.destino_lon != null ? v.destino_lon : v.destino_lng) } : null;
+          if (!dvMapa) dvMapa = new google.maps.Map($('dv-mapa'), { center: o || d || { lat: -12.0464, lng: -77.0428 }, zoom: 13, disableDefaultUI: true, styles: estiloActual() });
+          else dvMapa.setOptions({ styles: estiloActual() });
+          if (dvDirs) dvDirs.setDirections({ routes: [] });
+          dvDirs = dvDirs || new google.maps.DirectionsRenderer({ map: dvMapa, suppressMarkers: true, polylineOptions: { strokeColor: colorRuta(), strokeWeight: 6, strokeOpacity: .95 } });
+          dvDirs.setMap(dvMapa);
+          const bounds = new google.maps.LatLngBounds();
+          if (o) { new google.maps.Marker({ map: dvMapa, position: o, icon: iconoMarcador('#4785A8', 'origen') }); bounds.extend(o); }
+          if (d) { new google.maps.Marker({ map: dvMapa, position: d, icon: iconoMarcador('#4785A8', 'destino') }); bounds.extend(d); }
+          if (o && d) {
+            new google.maps.DirectionsService().route({ origin: o, destination: d, travelMode: 'DRIVING' }, (res, st) => {
+              if (st === 'OK') { dvDirs.setDirections(res); }
+              else { new google.maps.Polyline({ map: dvMapa, path: [o, d], strokeColor: colorRuta(), strokeWeight: 5, strokeOpacity: .8 }); }
+              dvMapa.fitBounds(bounds, 40);
+            });
+          } else if (o || d) dvMapa.setCenter(o || d), dvMapa.setZoom(15);
+          google.maps.event.trigger(dvMapa, 'resize');
+        } catch (e) { $('dv-nota').textContent = 'No se pudo dibujar la ruta.'; }
+      }, 120);
+    }
+    $('cerrar-detalle-viaje').addEventListener('click', () => $('modal-detalle-viaje').classList.add('oculto'));
+    $('modal-detalle-viaje').addEventListener('click', (e) => { if (e.target === $('modal-detalle-viaje')) $('modal-detalle-viaje').classList.add('oculto'); });
     function abrirModalHistorial() {
       if (!usuarioActual) { mostrarToast('Inicia sesión para ver tu historial', '!'); return; }
       vistaHistorial = 'servicios';
@@ -4707,7 +5458,7 @@
         ? (p.billeteras.length ? p.billeteras.slice(0, 3).join(' · ') : p.billetera + ' conductor' + (p.billetera > 1 ? 'es' : ''))
         : 'No disponible';
       const saldoBikar = Number((usuarioActual || {}).saldo_billetera || 0);
-      $('mp-bikar-sub').textContent = 'Saldo ' + formatoMoneda(saldoBikar);
+      $('mp-bikar-sub').textContent = 'Saldo ' + fmtSaldo(saldoBikar);
       const info = $('metodo-pago-info');
       if (metodoPagoSeleccionado === 'efectivo') {
         info.textContent = 'Pagas en efectivo directamente a tu conductor al terminar el viaje.';
@@ -4775,7 +5526,7 @@
       };
       if (servicio.conMascota) registro.con_mascota = true;
       if (servicio.metodoPago) registro.metodo_pago = servicio.metodoPago;   // 'efectivo' | 'billetera' | 'bikar'
-      if (servicio.metodoPago === 'bikar') registro.estado_pago = 'pendiente';   // se marca 'pagado' al descontar el saldo
+      if (servicio.metodoPago === 'bikar') registro.estado_pago = 'retenido';   // se cobra al FINALIZAR; si cancela, se devuelve
       registro.tarifa_base = Number(servicio.tarifaBase || servicio.tarifa || 0);
       registro.paradas = Array.isArray(servicio.paradas) ? servicio.paradas : [];
       registro.paradas_total = Number(servicio.paradasTotal || 0);
@@ -4812,7 +5563,7 @@
       /* ---- Billetera BIKAR: descuento atómico del saldo (RPC) antes de avisar a los conductores ---- */
       if (servicio.metodoPago === 'bikar' && data && data.length) {
         const viajeNuevo = data[0];
-        const { data: saldoNuevo, error: errPago } = await db.rpc('bikar_billetera_pagar_viaje', {
+        const { data: saldoNuevo, error: errPago } = await db.rpc('bikar_billetera_retener_viaje', {
           p_viaje_id: String(viajeNuevo.id),
           p_pasajero_id: String(usuarioActual ? (usuarioActual.id || usuarioActual.Id) : PASAJERO_ID_PRUEBA)
         });
@@ -4827,7 +5578,7 @@
           return;
         }
         if (usuarioActual) { usuarioActual.saldo_billetera = Number(saldoNuevo); guardarSesion(); }
-        mostrarToast('Pago descontado de tu Billetera BIKAR · ' + formatoMoneda(servicio.tarifa));
+        mostrarToast('Saldo retenido · se cobra al finalizar el viaje · ' + formatoMoneda(servicio.tarifa));
       }
       mostrarToast(servicio.etiqueta + ' solicitado con éxito');
       cerrarPanelServicios();
