@@ -430,6 +430,41 @@
     .modal-envios-x{width:38px;height:38px;flex-shrink:0;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass-bg-strong);color:var(--text-color);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s,transform .2s}
     .modal-envios-x:hover{border-color:var(--primary-color);color:var(--primary-color);transform:scale(1.04)}
     .modal-envios-frame{flex:1;width:100%;min-height:0;border:0;background:#f8fafc}
+    /* ============================================================
+       BIKAR · CAPA 1 · BIOMETRÍA OBLIGATORIA (huella / rostro)
+       ============================================================ */
+    #modal-biometria{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:2900;width:88%;max-width:360px;
+      background:var(--modal-box-bg)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      max-height:calc(100dvh - 40px);overflow-y:auto;text-align:center;
+      box-shadow:0 0 0 200vmax rgba(0,0,0,.45),0 15px 40px rgba(0,0,0,.4),inset 0 1px 0 var(--glass-highlight);
+      animation:modalIn .45s cubic-bezier(.2,.8,.2,1) both}
+    body.dark-mode #modal-biometria .panel-title{color:#fff!important}
+    .bio-ico{position:relative;width:84px;height:84px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;
+      background:rgba(71,133,168,.14);border:2px solid rgba(71,133,168,.5);color:var(--primary-color)}
+    .bio-ico svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .bio-ico::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--primary-color);animation:bioOnda 1.8s ease-out infinite}
+    @keyframes bioOnda{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+    .bio-nota{font-size:.72rem;color:var(--muted-text);line-height:1.5;margin:10px 4px 0}
+    .bio-nota b{color:var(--primary-color)}
+    #bio-estado{min-height:18px;margin-top:10px;font-size:.78rem;font-weight:700;color:var(--muted-text)}
+    #bio-estado.ok{color:#4785A8}
+    #bio-estado.err{color:#e74c3c}
+    /* Diagnóstico biométrico integrado (?bio_check=1) */
+    #modal-bio-check{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:2960;width:92%;max-width:420px;
+      background:var(--modal-box-bg)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      max-height:calc(100dvh - 32px);overflow-y:auto;text-align:left;
+      box-shadow:0 0 0 200vmax rgba(0,0,0,.5),0 15px 40px rgba(0,0,0,.4);animation:modalIn .4s cubic-bezier(.2,.8,.2,1) both}
+    body.dark-mode #modal-bio-check .panel-title{color:#fff!important}
+    .chk-fila{display:flex;gap:10px;padding:9px 10px;border-radius:11px;background:var(--field-bg);border:1px solid var(--field-border);margin-bottom:7px}
+    .chk-ico{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:900;color:#fff;background:#8b949e}
+    .chk-fila.ok .chk-ico{background:#4785A8}
+    .chk-fila.fail .chk-ico{background:#e74c3c}
+    .chk-fila.warn .chk-ico{background:#d68b1f}
+    .chk-txt{flex:1;min-width:0}
+    .chk-tit{display:block;font-size:.78rem;font-weight:800;color:var(--text-color);line-height:1.3}
+    .chk-hint{display:block;margin-top:2px;font-size:.68rem;line-height:1.45;color:var(--muted-text);word-break:break-word}
+    .chk-fila.fail .chk-hint{color:#e74c3c}
+    .chk-version{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-color);margin-bottom:6px;display:block}
   </style>
 </head>
 <body class="dark-mode">
@@ -480,6 +515,7 @@
           <svg class="eye-cerrado oculto" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
         </button>
       </div>
+      <button type="button" id="btn-olvide" style="display:block;width:100%;background:none;border:0;color:var(--primary-color);font-weight:700;font-size:.78rem;cursor:pointer;padding:2px 0 10px;text-align:right;font-family:inherit">¿Olvidaste tu contraseña?</button>
       <button type="submit" id="btn-login" class="btn-main">Iniciar sesión</button>
       <button type="button" id="btn-cancelar-login" class="btn-secondary" style="margin-top:8px">Volver</button>
     </form>
@@ -673,7 +709,7 @@
   <!-- DOCUMENTACIÓN PARA EL VEHÍCULO (Conductor) -->
   <div id="modal-documentacion" class="ui-panel oculto" role="dialog" aria-modal="true" aria-labelledby="documentacion-titulo">
     <h3 id="documentacion-titulo" class="panel-title">Documentación del vehículo</h3>
-    <p class="panel-subtitle">Adjunta fotos o PDF · <span id="doc-contador">0/5 documentos</span></p>
+    <p class="panel-subtitle">Adjunta fotos o PDF · <span id="doc-contador">0/6 documentos</span></p>
     <form id="form-documentacion" novalidate>
       <p class="doc-seccion">Datos del vehículo</p>
       <div class="input-group">
@@ -807,14 +843,34 @@
           <button type="button" class="doc-quitar" aria-label="Quitar archivo">✕</button>
         </div>
       </div>
+      <div class="doc-item" data-doc="soat">
+        <span class="doc-label">SOAT (seguro contra accidentes)</span>
+        <label class="doc-drop">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4785A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="doc-drop-text">Subir foto o PDF</span>
+          <input type="file" id="doc-soat" accept="image/*,application/pdf,.pdf">
+        </label>
+        <span class="doc-label" style="margin-top:8px">Fecha de emisión del SOAT</span>
+        <div class="input-group"><input type="date" id="doc-soat-fecha" required></div>
+        <p class="doc-nota" style="margin:-4px 4px 8px">Vigencia 1 año · BIKAR te recordará renovar 8 días antes del aniversario.</p>
+        <div class="doc-preview oculto">
+          <img class="doc-preview-img oculto" alt="Vista previa">
+          <span class="doc-preview-pdf oculto">PDF</span>
+          <span class="doc-preview-nombre"></span>
+          <button type="button" class="doc-quitar" aria-label="Quitar archivo">✕</button>
+        </div>
+      </div>
       <!-- Solo aparece si el vehículo tiene más de 3 años -->
-      <div id="doc-item-revision" class="doc-item oculto" data-doc="revision_tecnica">
+      <div id="doc-item-revision class="doc-item oculto" data-doc="revision_tecnica">
         <span class="doc-label">Revisión técnica (vehículo con más de 3 años)</span>
         <label class="doc-drop">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4785A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
           <span class="doc-drop-text">Subir foto o PDF</span>
           <input type="file" id="doc-revision" accept="image/*,application/pdf,.pdf">
         </label>
+        <span class="doc-label" style="margin-top:8px">Fecha de emisión de la revisión técnica</span>
+        <div class="input-group"><input type="date" id="doc-revision-fecha"></div>
+        <p class="doc-nota" style="margin:-4px 4px 8px">Solo aplica si el vehículo tiene más de 3 años · recordatorio 8 días antes del año.</p>
         <div class="doc-preview oculto">
           <img class="doc-preview-img oculto" alt="Vista previa">
           <span class="doc-preview-pdf oculto">PDF</span>
@@ -864,6 +920,55 @@
       <button type="button" id="btn-quitar-billetera" class="btn-secondary oculto" style="margin-top:8px">Quitar esta billetera</button>
       <button type="button" id="btn-cancelar-billetera" class="btn-secondary" style="margin-top:8px">Cancelar</button>
     </form>
+  </div>
+  <!-- BIOMETRÍA OBLIGATORIA (Capa 1 · WebAuthn: huella o rostro del dispositivo) -->
+  <div id="modal-biometria" class="ui-panel oculto" role="dialog" aria-modal="true" aria-labelledby="bio-titulo">
+    <div class="bio-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 11c0 3.5-1 6.5-2.5 9"/><path d="M12 11a2 2 0 0 0-2 2c0 2-.3 4-.9 5.8"/><path d="M12 11a2 2 0 0 1 2 2c0 2.5-.3 4.7-.8 6.7"/><path d="M17.7 17.5c.2-1.5.3-3 .3-4.5a6 6 0 0 0-9-5.2"/><path d="M6.3 15.5A16 16 0 0 0 6 13a6 6 0 0 1 .8-3"/><path d="M3.5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 8.5 4.5"/><path d="M20.5 12.5c0 1.5-.1 3-.4 4.5"/></svg>
+    </div>
+    <h3 class="panel-title" id="bio-titulo">Verifica tu identidad</h3>
+    <p class="panel-subtitle" id="bio-desc">Para proteger tu cuenta y evitar fraudes, verifica tu <b>rostro</b> y tu <b>documento</b> con nuestro aliado <b>Didit</b>. Toma 1 minuto.</p>
+    <p id="bio-estado"></p>
+    <button type="button" id="bio-accion" class="btn-main">Verificar mi rostro ahora</button>
+    <button type="button" id="bio-cancelar" class="btn-secondary" style="margin-top:8px">Cancelar</button>
+    <button type="button" id="bio-reenrol" class="btn-secondary" style="margin-top:8px;display:none">¿No puedes verificar? Registrar biometría de nuevo</button>
+    <button type="button" id="bio-diagnostico" class="btn-secondary" style="margin-top:8px;display:none">¿Problemas? Ejecutar diagnóstico</button>
+    <p class="bio-nota">Didit verifica tu <b>rostro con prueba de vida</b> y lo compara con tu <b>DNI</b>. BIKAR solo recibe el resultado (aprobado / en revisión), nunca tus fotos.</p>
+  </div>
+  <!-- DIAGNÓSTICO BIOMÉTRICO (abre con index.html?bio_check=1) -->
+  <div id="modal-bio-check" class="ui-panel oculto" role="dialog" aria-modal="true" aria-labelledby="bio-check-titulo">
+    <span class="chk-version" id="chk-version">BIKAR INICIO · gratis-1.0</span>
+    <h3 class="panel-title" id="bio-check-titulo">Diagnóstico de biometría</h3>
+    <p class="panel-subtitle">Comprobamos paso a paso por qué no aparece la huella/rostro. Sigue las instrucciones de cada fila en ✗.</p>
+    <div id="bio-check-lista"></div>
+    <button type="button" id="bio-check-probar" class="btn-main" disabled>Probar biometría ahora</button>
+    <button type="button" id="bio-check-reintentar" class="btn-secondary" style="margin-top:8px">Volver a comprobar</button>
+    <button type="button" id="bio-check-copiar" class="btn-secondary" style="margin-top:8px">Copiar informe</button>
+    <button type="button" id="bio-check-cerrar" class="btn-secondary" style="margin-top:8px">Cerrar</button>
+  </div>
+  <!-- RESTABLECER CONTRASEÑA (solicitud) -->
+  <div id="modal-reset" class="ui-panel oculto" role="dialog" aria-modal="true" aria-labelledby="rs-titulo">
+    <h3 class="panel-title" id="rs-titulo">Restablecer contraseña</h3>
+    <p class="panel-subtitle">Escribe tu correo o tu DNI y te enviaremos un enlace seguro para crear una nueva contraseña.</p>
+    <div class="input-group"><input type="text" id="rs-correo" placeholder="Correo o número de documento" autocomplete="username"></div>
+    <p id="rs-estado" style="font-size:.76rem;line-height:1.5;color:var(--muted-text);min-height:1.2em;margin:-4px 2px 10px"></p>
+    <button type="button" id="rs-enviar" class="btn-main">Enviar enlace</button>
+    <button type="button" id="rs-cancelar" class="btn-secondary" style="margin-top:8px">Volver</button>
+    <p class="form-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4785A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> El enlace caduca por seguridad</p>
+  </div>
+  <!-- NUEVA CONTRASEÑA (tras abrir el enlace del correo) -->
+  <div id="modal-nueva-clave" class="ui-panel oculto" role="dialog" aria-modal="true" aria-labelledby="nc-titulo">
+    <h3 class="panel-title" id="nc-titulo">Crea tu nueva contraseña</h3>
+    <p class="panel-subtitle">Escribe una contraseña nueva para tu cuenta BIKAR (mínimo 6 caracteres).</p>
+    <div class="input-group input-group-password">
+      <input type="password" id="nc-clave1" placeholder="Nueva contraseña" autocomplete="new-password">
+    </div>
+    <div class="input-group input-group-password">
+      <input type="password" id="nc-clave2" placeholder="Repite la nueva contraseña" autocomplete="new-password">
+    </div>
+    <p id="nc-estado" style="font-size:.76rem;line-height:1.5;color:var(--muted-text);min-height:1.2em;margin:-4px 2px 10px"></p>
+    <button type="button" id="nc-guardar" class="btn-main">Guardar contraseña</button>
+    <button type="button" id="nc-cancelar" class="btn-secondary" style="margin-top:8px">Cancelar</button>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -1179,7 +1284,8 @@
       ['antecedente_policial', 'Antecedentes policiales'],
       ['brevete', 'Brevete de conductor'],
       ['foto_vehiculo', 'Foto del vehículo'],
-      ['tarjeta_propiedad', 'Tarjeta de propiedad']
+      ['tarjeta_propiedad', 'Tarjeta de propiedad'],
+      ['soat', 'SOAT (seguro contra accidentes)']
     ];
     const modalDocumentacion = $('modal-documentacion');
     const formDocumentacion = $('form-documentacion');
@@ -1438,6 +1544,15 @@
           return;
         }
       }
+      const fechaSoat = $('doc-soat-fecha').value;
+      if (!fechaSoat) { mostrarAlerta('Indica la fecha de emisión del SOAT.', 'error'); $('doc-soat-fecha').focus(); return; }
+      let fechaRevision = null;
+      if (requiereRevisionTecnica()) {
+        fechaRevision = $('doc-revision-fecha').value;
+        if (!fechaRevision) { mostrarAlerta('Indica la fecha de emisión de la revisión técnica.', 'error'); $('doc-revision-fecha').focus(); return; }
+      }
+      documentacionVehiculo.soat_fecha_emision = fechaSoat;
+      documentacionVehiculo.revision_fecha_emision = fechaRevision;
       documentacionVehiculo.tipo_servicio = $('doc-tipo-servicio').value;
       documentacionVehiculo.marca = $('doc-marca').value.trim();
       documentacionVehiculo.modelo = $('reg-vehiculo').value.trim();
@@ -1485,21 +1600,26 @@
         brevete: urlsDocumentos.brevete || null,
         foto_vehiculo: urlsDocumentos.foto_vehiculo || null,
         tarjeta_propiedad: urlsDocumentos.tarjeta_propiedad || null,
-        revision_tecnica: urlsDocumentos.revision_tecnica || null
+        revision_tecnica: urlsDocumentos.revision_tecnica || null,
+        soat: urlsDocumentos.soat || null,
+        soat_fecha_emision: documentacionVehiculo.soat_fecha_emision || null,
+        revision_fecha_emision: documentacionVehiculo.revision_fecha_emision || null,
+        antecedente_fecha: new Date().toISOString()
       };
       try {
         const resumen = { ...registro };
-        ['dni_ce', 'antecedente_policial', 'brevete', 'foto_vehiculo', 'tarjeta_propiedad', 'revision_tecnica']
+        ['dni_ce', 'antecedente_policial', 'brevete', 'foto_vehiculo', 'tarjeta_propiedad', 'revision_tecnica', 'soat']
           .forEach((clave) => { resumen[clave] = archivos[clave] ? archivos[clave].nombre : null; });
         localStorage.setItem(LLAVE_DOCUMENTACION, JSON.stringify(resumen));
       } catch (errStorage) { console.warn("No se pudo guardar el resumen de la documentación:", errStorage); }
       try {
         let { error } = await supabaseClient.from('documentos_conductor').insert([registro]);
         /* Si la columna acepta_envios aún no existe en Supabase, se guarda la documentación sin ella */
-        if (error && /acepta_envios|beneficios/i.test(String(error.message || ''))) {
+        if (error && /acepta_envios|beneficios|soat|fecha_emision|antecedente_fecha/i.test(String(error.message || ''))) {
           const respaldo = Object.assign({}, registro);
           if (/acepta_envios/i.test(String(error.message || ''))) delete respaldo.acepta_envios;
           if (/beneficios/i.test(String(error.message || ''))) delete respaldo.beneficios;
+          ['soat','soat_fecha_emision','revision_fecha_emision','antecedente_fecha'].forEach((k) => { if (new RegExp(k.replace(/_/g,'_'),'i').test(String(error.message||'')) || /column|schema/i.test(String(error.message||''))) delete respaldo[k]; });
           ({ error } = await supabaseClient.from('documentos_conductor').insert([respaldo]));
         }
         if (error) console.warn("No se pudo guardar la documentación en Supabase (tabla 'documentos_conductor'):", error.message);
@@ -1689,7 +1809,9 @@
         guardarSesion(usuario);
         modalLogin.classList.add('oculto');
         mostrarAlerta(`¡Bienvenido de nuevo, ${usuario.nombre || 'Usuario'}!`, "exito");
-        irAlApp();
+        const bioOK = await asegurarBiometria(usuario);
+        if (bioOK) irAlApp();
+        else mostrarAlerta('Verifica tu biometría para entrar. Pulsa Iniciar sesión de nuevo cuando estés listo.', 'info');
       } catch (err) {
         console.error(err);
         mostrarAlerta("Ocurrió un error al iniciar sesión: " + err.message, "error");
@@ -1806,7 +1928,8 @@
       const { data: usuarioInsertado, error: errorUsuario } = await supabaseClient
         .from('usuarios').insert([datosUsuario]).select();
       if (errorUsuario) {
-        mostrarAlerta("Error al guardar en la tabla 'usuarios': " + errorUsuario.message, "error");
+        const esDuplicado = /duplicate key|unique constraint/i.test(String(errorUsuario.message || ''));
+        mostrarAlerta("Error al guardar en la tabla 'usuarios': " + errorUsuario.message + (esDuplicado ? ' · Para usar el MISMO DNI y correo entre roles, ejecuta bikar-mismo-correo-fix.sql en Supabase.' : ''), "error");
         btnGuardar.disabled = false;
         btnGuardar.innerText = "Guardar y Continuar";
         return;
@@ -1924,8 +2047,505 @@ if (errVehiculo) {
       btnGuardar.disabled = false;
       btnGuardar.innerText = "Guardar y Continuar";
       mostrarAlerta(`¡Registro exitoso como ${rolSeleccionado.toUpperCase()}!`, "exito");
-      irAlApp();
+      const bioOK = await asegurarBiometria(usuarioCreado);
+      if (bioOK) irAlApp();
+      else mostrarAlerta('Tu cuenta fue creada. Completa tu biometría al iniciar sesión para entrar.', 'info');
     });
+    /* ================= BIOMETRÍA OBLIGATORIA (Capa 1 · WebAuthn) =================
+       La huella/rostro se verifica EN el dispositivo (passkey). Solo se guarda la
+       llave pública en Supabase vía la Edge Function bikar-webauthn (JWT ON).
+       Diagnóstico integrado: abre index.html?bio_check=1 */
+    const BIKAR_INICIO_VERSION = 'gratis-1.0';
+    console.info('[BIKAR INICIO] versión ' + BIKAR_INICIO_VERSION + ' · biometría Capa 1 activa · diagnóstico: ?bio_check=1');
+    const b64uDec = (s) => {
+      const b64 = String(s).replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (String(s).length % 4)) % 4);
+      const bin = atob(b64); const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out.buffer;
+    };
+    const b64uEnc = (buf) => {
+      const bytes = new Uint8Array(buf); let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    };
+    async function invokeWebauthn(accion, extra) {
+      const { data, error } = await supabaseClient.functions.invoke('bikar-webauthn', { body: Object.assign({ accion: accion }, extra || {}) });
+      if (error) {
+        let msg = error.message || 'Error de biometría';
+        try { const c = await error.context.json(); if (c && c.error) msg = c.error; } catch (e2) {}
+        throw new Error(msg);
+      }
+      return data;
+    }
+    async function biometriaDisponible() {
+      if (!window.PublicKeyCredential) return false;
+      try { return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { return false; }
+    }
+    async function asegurarSesionAuth(usuario) {
+      try {
+        const { data: s } = await supabaseClient.auth.getSession();
+        if (s && s.session) return true;
+        const email = (usuario && usuario.email) || (document.getElementById('reg-email') || {}).value || '';
+        const pass = ((document.getElementById('reg-password') || {}).value) || ((document.getElementById('login-password') || {}).value) || '';
+        if (email && pass) {
+          const r = await supabaseClient.auth.signInWithPassword({ email: String(email).trim(), password: pass });
+          return !r.error;
+        }
+      } catch (e) {}
+      return false;
+    }
+    let bioResolver = null, bioModo = 'registro';
+    function bioEstado(txt, clase) {
+      const el = $('bio-estado');
+      el.textContent = txt || '';
+      el.className = clase || '';
+    }
+    function abrirModalBiometria(modo) {
+      bioModo = modo;
+      const esKyc = modo === 'kyc' || modo === 'kyc-retorno';
+      $('bio-diagnostico').style.display = esKyc ? 'none' : 'block';
+      $('bio-reenrol').style.display = modo === 'acceso' ? 'block' : 'none';
+      if (esKyc) {
+        $('bio-titulo').innerText = modo === 'kyc' ? 'Verifica tu identidad' : 'Resultado de tu verificación';
+        $('bio-desc').innerHTML = modo === 'kyc'
+          ? 'Para proteger tu cuenta y evitar fraudes, verifica tu <b>rostro</b> y tu <b>documento</b> con nuestro aliado <b>Didit</b>. Toma 1 minuto: una selfie con prueba de vida y la foto de tu DNI.'
+          : 'Estamos consultando tu verificación de <b>rostro y DNI</b> en Didit.';
+        $('bio-accion').innerText = modo === 'kyc' ? 'Verificar mi rostro ahora' : 'Comprobar de nuevo';
+      } else {
+        $('bio-titulo').innerText = modo === 'acceso' ? 'Verifica tu identidad' : 'Activa tu biometría';
+        $('bio-desc').innerHTML = modo === 'acceso'
+          ? 'Confirma con tu <b>huella</b> o <b>rostro</b> para entrar a tu cuenta BIKAR.'
+          : 'Por tu seguridad, BIKAR requiere registrar tu <b>huella</b> o tu <b>rostro</b>. Tu teléfono elige el método disponible.';
+        $('bio-accion').innerText = modo === 'acceso' ? 'Verificar mi huella o rostro' : 'Activar mi huella o rostro';
+      }
+      $('bio-accion').disabled = false;
+      bioEstado('');
+      modalRegistro.classList.add('oculto');
+      modalLogin.classList.add('oculto');
+      $('modal-biometria').classList.remove('oculto');
+      return new Promise((resolve) => { bioResolver = resolve; });
+    }
+    function cerrarModalBiometria(resultado) {
+      $('modal-biometria').classList.add('oculto');
+      if (bioResolver) { const r = bioResolver; bioResolver = null; r(resultado); }
+    }
+    $('bio-cancelar').addEventListener('click', () => cerrarModalBiometria(false));
+    /* Recuperación self-service: si Google perdió la passkey o el teléfono cambió,
+       el usuario (ya validado con su contraseña) registra una biometría NUEVA aquí mismo */
+    $('bio-reenrol').addEventListener('click', async () => {
+      if (bioModo === 'kyc-retorno') { return comprobarKycRetorno(); }
+      const b = $('bio-reenrol');
+      b.disabled = true;
+      bioEstado('Preparando el re-registro…');
+      try {
+        await invokeWebauthn('reiniciar');
+        bioModo = 'registro';
+        $('bio-titulo').innerText = 'Registra tu biometría de nuevo';
+        $('bio-desc').innerHTML = 'La llave anterior se eliminó de tu cuenta. Activa ahora la <b>huella</b> o el <b>rostro</b> de ESTE teléfono para volver a entrar.';
+        $('bio-accion').innerText = 'Activar mi huella o rostro';
+        $('bio-accion').disabled = false;
+        b.style.display = 'none';
+        bioEstado('Listo: pulsa "Activar mi huella o rostro".', 'ok');
+      } catch (e) {
+        bioEstado((e && e.message) || 'No se pudo reiniciar. Reintenta.', 'err');
+      }
+      b.disabled = false;
+    });
+    $('bio-accion').addEventListener('click', async () => {
+      const btn = $('bio-accion');
+      if (bioModo === 'kyc' || bioModo === 'kyc-retorno') { return manejarAccionKyc(); }
+      btn.disabled = true;
+      bioEstado('Sigue la indicación de tu dispositivo…');
+      try {
+        if (bioModo === 'registro') {
+          const { opciones, reto_id } = await invokeWebauthn('reg-opciones');
+          const pk = Object.assign({}, opciones, {
+            challenge: b64uDec(opciones.challenge),
+            user: Object.assign({}, opciones.user, { id: b64uDec(opciones.user.id) }),
+            excludeCredentials: (opciones.excludeCredentials || []).map((c) => Object.assign({}, c, { id: b64uDec(c.id) }))
+          });
+          const cred = await navigator.credentials.create({ publicKey: pk });
+          if (!cred) throw new Error('No se creó la credencial');
+          const payload = {
+            id: cred.id, rawId: b64uEnc(cred.rawId), type: cred.type,
+            clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+            response: {
+              attestationObject: b64uEnc(cred.response.attestationObject),
+              clientDataJSON: b64uEnc(cred.response.clientDataJSON),
+              transports: cred.response.getTransports ? cred.response.getTransports() : []
+            }
+          };
+          await invokeWebauthn('reg-verificar', { reto_id: reto_id, credencial: payload });
+          bioEstado('¡Biometría activada! ✓', 'ok');
+          mostrarAlerta('Biometría registrada correctamente.', 'exito');
+        } else {
+          const { opciones, reto_id } = await invokeWebauthn('auth-opciones');
+          const pk = Object.assign({}, opciones, {
+            challenge: b64uDec(opciones.challenge),
+            allowCredentials: (opciones.allowCredentials || []).map((c) => Object.assign({}, c, { id: b64uDec(c.id) }))
+          });
+          const cred = await navigator.credentials.get({ publicKey: pk });
+          if (!cred) throw new Error('No se verificó la credencial');
+          const payload = {
+            id: cred.id, rawId: b64uEnc(cred.rawId), type: cred.type,
+            clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+            response: {
+              authenticatorData: b64uEnc(cred.response.authenticatorData),
+              clientDataJSON: b64uEnc(cred.response.clientDataJSON),
+              signature: b64uEnc(cred.response.signature),
+              userHandle: cred.response.userHandle ? b64uEnc(cred.response.userHandle) : null
+            }
+          };
+          await invokeWebauthn('auth-verificar', { reto_id: reto_id, credencial: payload });
+          bioEstado('Identidad verificada ✓', 'ok');
+        }
+        setTimeout(() => cerrarModalBiometria(true), 500);
+      } catch (e) {
+        const msg = (e && e.name === 'NotAllowedError')
+          ? 'No se pudo verificar (o se canceló). Si Google dice "no hay llaves de acceso disponibles", pulsa "Registrar biometría de nuevo" abajo.'
+          : ((e && e.message) || 'No se pudo verificar') + ' · Si persiste, usa "Registrar biometría de nuevo".';
+        bioEstado(msg, 'err');
+        btn.disabled = false;
+      }
+    });
+    /* ================= VERIFICACIÓN DE IDENTIDAD (Didit · ROSTRO + DNI) =================
+       REEMPLAZA la puerta WebAuthn (huella) que dependía de Google Password Manager.
+       Didit verifica el rostro con prueba de vida y lo compara con el DNI en su flujo
+       seguro; BIKAR solo recibe el resultado vía la Edge Function bikar-didit. */
+    async function invokeDidit(accion, extra) {
+      const { data, error } = await supabaseClient.functions.invoke('bikar-didit', { body: Object.assign({ accion: accion }, extra || {}) });
+      if (error) {
+        let msg = error.message || 'Error de verificación';
+        try { const c = await error.context.json(); if (c && c.error) msg = c.error; } catch (e2) {}
+        throw new Error(msg);
+      }
+      return data;
+    }
+    let kycSub = 'pendiente', kycUrl = '';
+    function kycPintarRetorno(estado) {
+      kycSub = estado;
+      const btn = $('bio-accion'), re = $('bio-reenrol');
+      re.style.display = 'block';
+      re.innerText = 'Comprobar de nuevo';
+      re.disabled = false;
+      btn.disabled = false;
+      if (estado === 'aprobado') {
+        bioEstado('¡Identidad verificada! ✓', 'ok');
+        btn.innerText = 'Entrar a BIKAR';
+        re.style.display = 'none';
+      } else if (estado === 'en_revision') {
+        bioEstado('Didit está revisando tu verificación. Puedes entrar mientras tanto.', 'ok');
+        btn.innerText = 'Entrar por ahora';
+      } else if (estado === 'rechazado') {
+        bioEstado('La verificación fue rechazada. Reintenta con buena luz y tu DNI a la mano.', 'err');
+        btn.innerText = 'Reintentar verificación';
+      } else if (estado === 'expirado') {
+        bioEstado('La sesión expiró. Inicia una nueva verificación.', 'err');
+        btn.innerText = 'Verificar mi rostro ahora';
+      } else {
+        bioEstado('Aún no terminas el flujo de Didit. Continúa o comprueba de nuevo.', '');
+        btn.innerText = 'Continuar verificación';
+      }
+    }
+    async function comprobarKycRetorno() {
+      const re = $('bio-reenrol');
+      re.disabled = true;
+      bioEstado('Consultando tu resultado en Didit…');
+      try {
+        const d = await invokeDidit('comprobar');
+        if (d.url) kycUrl = d.url;
+        kycPintarRetorno(d.estado || 'pendiente');
+        if (d.estado === 'aprobado') setTimeout(() => cerrarModalBiometria(true), 700);
+      } catch (e) {
+        bioEstado((e && e.message) || 'No se pudo consultar. Reintenta.', 'err');
+      }
+      re.disabled = false;
+    }
+    async function manejarAccionKyc() {
+      const btn = $('bio-accion');
+      try {
+        if (bioModo === 'kyc-retorno') {
+          if (kycSub === 'aprobado' || kycSub === 'en_revision') { cerrarModalBiometria(true); return; }
+          if (kycSub === 'pendiente' && kycUrl) { location.href = kycUrl; return; }
+          /* rechazado / expirado / sin url → crear nueva sesión abajo */
+        }
+        btn.disabled = true;
+        bioEstado('Preparando tu verificación segura…');
+        const d = await invokeDidit('crear', { return_url: location.href.split('?')[0].split('#')[0] });
+        if (d.ya || d.estado === 'aprobado') {
+          bioEstado('¡Identidad verificada! ✓', 'ok');
+          setTimeout(() => cerrarModalBiometria(true), 600);
+          return;
+        }
+        if (!d.url) throw new Error('Didit no devolvió el enlace de verificación');
+        try { localStorage.setItem('bikar_kyc_sesion', JSON.stringify({ id: d.session_id, url: d.url, ts: Date.now() })); } catch (e2) {}
+        bioEstado('Abriendo Didit: verifica tu rostro y tu DNI…', 'ok');
+        location.href = d.url;
+      } catch (e) {
+        bioEstado((e && e.message) || 'No se pudo iniciar la verificación', 'err');
+        btn.disabled = false;
+      }
+    }
+    function iniciarRetornoKycSiAplica() {
+      let qs; try { qs = new URLSearchParams(location.search); } catch (e) { return; }
+      let pendiente = null; try { pendiente = JSON.parse(localStorage.getItem('bikar_kyc_sesion') || 'null'); } catch (e) {}
+      const retorno = qs.has('kyc') || qs.has('verificationSessionId') || qs.has('verificationStatus');
+      if (!retorno && !pendiente) return;
+      if (!localStorage.getItem(LLAVE_SESION)) return;
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      kycUrl = (pendiente && pendiente.url) || '';
+      const promesa = abrirModalBiometria('kyc-retorno');
+      promesa.then((ok) => {
+        if (ok) { try { localStorage.removeItem('bikar_kyc_sesion'); } catch (e) {} irAlApp(); }
+        else mostrarAlerta('Completa tu verificación de identidad para entrar. Inicia sesión cuando estés listo.', 'info');
+      });
+      comprobarKycRetorno();
+    }
+    /* ================= VERIFICACIÓN GRATIS (rostro + DNI en el navegador) =================
+       Puerta por defecto: 100% gratuita e ilimitada (face-api en el dispositivo).
+       Didit queda como respaldo opcional de pago si ya lo tenías aprobado. */
+    let promesaMotorGratis = null;
+    function cargarVerificacionGratis() {
+      if (window.BikarVerificacionGratis) return Promise.resolve();
+      if (!promesaMotorGratis) promesaMotorGratis = new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'verificacion-gratis.js';
+        s.onload = () => window.BikarVerificacionGratis ? res() : rej(new Error('Motor no disponible'));
+        s.onerror = () => { promesaMotorGratis = null; rej(new Error('No se encontró verificacion-gratis.js junto a index.html')); };
+        document.head.appendChild(s);
+      });
+      return promesaMotorGratis;
+    }
+    async function verificadoGratisPersona(usuario) {
+      const u = usuario || {};
+      const doc = String(u.numero_documento || '').trim();
+      const kLocal = 'bikar_kyc_gratis_' + (doc || u.id || 'x');
+      try {
+        const local = JSON.parse(localStorage.getItem(kLocal) || 'null');
+        if (local && (local.estado === 'aprobado' || local.estado === 'revision')) return local.estado;
+      } catch (e) {}
+      if (String(u.kyc_gratis_estado || '') === 'aprobado') return 'aprobado';
+      if (String(u.kyc_gratis_estado || '') === 'revision') return 'revision';
+      if (doc) {
+        try {
+          const { data } = await supabaseClient.from('usuarios')
+            .select('kyc_gratis_estado').eq('numero_documento', doc).limit(10);
+          const filas = data || [];
+          if (filas.some((f) => f.kyc_gratis_estado === 'aprobado')) return 'aprobado';
+          if (filas.some((f) => f.kyc_gratis_estado === 'revision')) return 'revision';
+        } catch (e) {}
+      }
+      return null;
+    }
+    /* Puerta de IDENTIDAD: gratis primero; se llama tras registro y tras login */
+    async function asegurarBiometria(usuario) {
+      try {
+        const ya = await verificadoGratisPersona(usuario);
+        if (ya === 'aprobado') { try { localStorage.removeItem('bikar_bloqueo_rostro'); } catch (e2) {} mostrarAlerta('Identidad verificada ✓', 'exito'); return true; }
+        if (ya === 'revision') { mostrarAlerta('Tu verificación está en revisión. Puedes entrar.', 'info'); return true; }
+        /* Respaldo: si ya pagaste Didit alguna vez y quedó aprobado, también vale */
+        try {
+          if (await asegurarSesionAuth(usuario)) {
+            const est = await invokeDidit('estado');
+            if (est && (est.estado === 'aprobado' || est.estado === 'en_revision')) { mostrarAlerta('Identidad verificada ✓', 'exito'); return true; }
+          }
+        } catch (e) {}
+        await cargarVerificacionGratis();
+        const okGratis = await window.BikarVerificacionGratis.abrir({ usuario: usuario, supabase: supabaseClient });
+        if (okGratis) { try { localStorage.removeItem('bikar_bloqueo_rostro'); } catch (e2) {} }
+        return okGratis;
+      } catch (e) {
+        const m = (e && e.message) || 'motor gratuito no disponible';
+        console.warn('Verificación gratuita omitida:', m);
+        mostrarAlerta('Verificación omitida: ' + m + ' · Sube verificacion-gratis.js junto a index.html y ejecuta bikar-verificacion-gratis.sql.', 'error');
+        return true;   /* nunca deja fuera mientras corriges la configuración */
+      }
+    }
+    /* ================= DIAGNÓSTICO BIOMÉTRICO (?bio_check=1) ================= */
+    let bioCheckInforme = '', bioCheckEstado = null, bioCheckCorriendo = false;
+    function chkFila(id, estado, titulo, hint) {
+      const lista = $('bio-check-lista');
+      let fila = document.getElementById('chk-' + id);
+      if (!fila) {
+        fila = document.createElement('div');
+        fila.id = 'chk-' + id;
+        fila.innerHTML = '<span class="chk-ico"></span><span class="chk-txt"><span class="chk-tit"></span><span class="chk-hint"></span></span>';
+        lista.appendChild(fila);
+      }
+      fila.className = 'chk-fila' + (estado === 'ok' ? ' ok' : estado === 'fail' ? ' fail' : estado === 'warn' ? ' warn' : '');
+      fila.querySelector('.chk-ico').textContent = estado === 'ok' ? '✓' : estado === 'fail' ? '✗' : estado === 'warn' ? '!' : '…';
+      fila.querySelector('.chk-tit').textContent = titulo;
+      fila.querySelector('.chk-hint').textContent = hint || '';
+      bioCheckInforme += '[' + (estado || '...').toUpperCase() + '] ' + titulo + (hint ? ' — ' + hint : '') + '\n';
+    }
+    function abrirBioCheck() {
+      $('modal-bio-check').classList.remove('oculto');
+      ejecutarBioCheck();
+    }
+    async function ejecutarBioCheck() {
+      if (bioCheckCorriendo) return;
+      bioCheckCorriendo = true;
+      bioCheckInforme = 'INFORME BIOMETRÍA BIKAR · ' + new Date().toLocaleString('es-PE') + '\n';
+      $('bio-check-lista').innerHTML = '';
+      $('bio-check-probar').disabled = true;
+      bioCheckEstado = { sesion: false, funcion: false, hardware: false, registrada: false };
+      /* 1 · Archivo nuevo realmente cargado */
+      chkFila('version', 'ok', '1 · Archivo nuevo cargado (versión ' + BIKAR_INICIO_VERSION + ')',
+        'Si ves este panel, GitHub Pages ya sirve el index.html correcto. URL: ' + location.href.split('?')[0]);
+      /* 2 · Contexto seguro y dominio */
+      const esHttps = location.protocol === 'https:';
+      chkFila('https', esHttps ? 'ok' : 'fail', '2 · HTTPS y dominio (rpID: ' + location.hostname + ')',
+        esHttps ? 'Correcto. No necesitas instalar la PWA: el enlace directo del navegador sirve.' : 'Abre la app desde https:// (GitHub Pages), no como archivo local.');
+      /* 3 · Soporte WebAuthn */
+      const hayWebAuthn = !!window.PublicKeyCredential;
+      chkFila('webauthn', hayWebAuthn ? 'ok' : 'fail', '3 · Navegador soporta WebAuthn',
+        hayWebAuthn ? 'Sí.' : 'Usa Chrome/Edge/Safari actualizado.');
+      /* 4 · Huella/rostro del dispositivo */
+      let hw = false;
+      if (hayWebAuthn) { try { hw = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { hw = false; } }
+      bioCheckEstado.hardware = hw;
+      chkFila('hw', hw ? 'ok' : 'warn', '4 · Huella/rostro disponible en ESTE equipo',
+        hw ? 'Sí, este equipo puede verificar biometría.' : 'Este equipo no tiene huella/Face ID/Windows Hello activo. Es NORMAL que aquí se omita con un aviso: prueba desde tu CELULAR (con huella o rostro configurado en Ajustes).');
+      /* 5 · Sesión de Supabase Auth */
+      let sesion = null;
+      try { const r = await supabaseClient.auth.getSession(); sesion = r.data && r.data.session; } catch (e) {}
+      bioCheckEstado.sesion = !!sesion;
+      chkFila('sesion', sesion ? 'ok' : 'warn', '5 · Sesión de verificación (Auth)',
+        sesion ? ('Activa como ' + (sesion.user.email || 'usuario') + '.') : 'Sin sesión: la puerta biométrica se activa DESPUÉS de iniciar sesión o crear la cuenta. Inicia sesión una vez y vuelve a abrir ?bio_check=1 (o usa el login normal y observa el aviso con el motivo).');
+      /* 6 · Edge Function bikar-webauthn */
+      chkFila('fn', '', '6 · Función bikar-webauthn…', 'Consultando');
+      try {
+        const est = await invokeWebauthn('estado');
+        bioCheckEstado.funcion = true;
+        bioCheckEstado.registrada = !!(est && est.registrada);
+        chkFila('fn', 'ok', '6 · Función bikar-webauthn responde ✓',
+          'Biometría de esta cuenta: ' + (bioCheckEstado.registrada ? 'YA REGISTRADA (al entrar pedirá VERIFICAR)' : 'aún NO registrada (al entrar pedirá ACTIVAR)') + '. Tablas y JWT correctos.');
+      } catch (e) {
+        const m = String((e && e.message) || '');
+        let hint = m;
+        if (/failed to send|fetch|404|not.?found/i.test(m)) hint = 'La función NO existe o el nombre no es exacto. Supabase → Edge Functions → crea "bikar-webauthn" (nombre exacto, sin espacios) → pega bikar-webauthn.index.ts → Deploy con Verify JWT ACTIVADO (ON).';
+        else if (/401|jwt|invalid|sesión/i.test(m)) hint = 'Verify JWT está ON pero la petición no lleva sesión válida. Inicia sesión en la app y reintenta este diagnóstico.';
+        else if (/biometria_|relation|does not exist|schema/i.test(m)) hint = 'Falta ejecutar el SQL: Supabase → SQL Editor → RUN bikar-biometria.sql (crea biometria_credenciales y biometria_retos).';
+        chkFila('fn', 'fail', '6 · Función bikar-webauthn NO respondió', hint);
+      }
+      /* 7 · Conclusión */
+      const e = bioCheckEstado;
+      let conc, estadoConc;
+      if (e.funcion && e.sesion && e.hardware) { conc = 'TODO LISTO: pulsa "Probar biometría ahora" o inicia sesión normalmente; el modal aparecerá.'; estadoConc = 'ok'; }
+      else if (e.funcion && !e.hardware) { conc = 'Configuración correcta. En este equipo sin biometría se omitirá CON AVISO; entra desde tu celular y allí será obligatoria.'; estadoConc = 'warn'; }
+      else if (!e.funcion) { conc = 'Falta el paso de la función (fila 6). Corrígelo y pulsa "Volver a comprobar".'; estadoConc = 'fail'; }
+      else { conc = 'Inicia sesión (fila 5) y vuelve a comprobar.'; estadoConc = 'warn'; }
+      chkFila('conclusion', estadoConc, '7 · Conclusión', conc);
+      $('bio-check-probar').disabled = !(e.funcion && e.sesion && e.hardware);
+      bioCheckCorriendo = false;
+    }
+    $('bio-check-reintentar').addEventListener('click', ejecutarBioCheck);
+    $('bio-check-cerrar').addEventListener('click', () => $('modal-bio-check').classList.add('oculto'));
+    $('bio-check-copiar').addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(bioCheckInforme);
+        else { const ta = document.createElement('textarea'); ta.value = bioCheckInforme; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+        mostrarAlerta('Informe copiado. Pégalo en el chat si necesitas ayuda.', 'exito');
+      } catch (e) { mostrarAlerta('No se pudo copiar el informe.', 'error'); }
+    });
+    $('bio-check-probar').addEventListener('click', async () => {
+      $('modal-bio-check').classList.add('oculto');
+      const ok = await abrirModalBiometria(bioCheckEstado && bioCheckEstado.registrada ? 'acceso' : 'registro');
+      $('modal-bio-check').classList.remove('oculto');
+      chkFila('prueba', ok ? 'ok' : 'fail', '8 · Prueba real de biometría', ok ? '¡Funcionó! Desde ahora se pedirá al iniciar sesión.' : 'Se canceló o falló. Reintenta; si el teléfono no muestra su diálogo, revisa que tenga huella/rostro configurado en Ajustes.');
+    });
+    $('bio-diagnostico').addEventListener('click', () => { cerrarModalBiometria(false); abrirBioCheck(); });
+    /* ================= RESTABLECER CONTRASEÑA ================= */
+    function urlBaseApp() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+    function abrirReset() {
+      const v = (loginDni.value || '').trim();
+      $('rs-correo').value = v;
+      $('rs-estado').textContent = '';
+      $('rs-enviar').disabled = false; $('rs-enviar').innerText = 'Enviar enlace';
+      modalLogin.classList.add('oculto');
+      $('modal-reset').classList.remove('oculto');
+      setTimeout(() => $('rs-correo').focus(), 80);
+    }
+    function cerrarReset(volverLogin) {
+      $('modal-reset').classList.add('oculto');
+      if (volverLogin) modalLogin.classList.remove('oculto');
+    }
+    $('btn-olvide').addEventListener('click', abrirReset);
+    $('rs-cancelar').addEventListener('click', () => cerrarReset(true));
+    $('rs-enviar').addEventListener('click', async () => {
+      const b = $('rs-enviar'), est = $('rs-estado');
+      let valor = $('rs-correo').value.trim();
+      if (!valor) { est.textContent = 'Escribe tu correo o tu DNI.'; est.style.color = '#e74c3c'; return; }
+      b.disabled = true; b.innerText = 'Enviando…';
+      est.style.color = 'var(--muted-text)'; est.textContent = 'Buscando tu cuenta…';
+      try {
+        let correo = valor;
+        if (valor.indexOf('@') < 0) {
+          const { data, error } = await supabaseClient.from('usuarios').select('email').eq('numero_documento', valor).limit(1);
+          if (error) throw error;
+          if (!data || !data.length || !data[0].email) {
+            est.style.color = '#e74c3c';
+            est.textContent = 'No encontramos una cuenta con ese documento. Prueba con tu correo.';
+            b.disabled = false; b.innerText = 'Enviar enlace'; return;
+          }
+          correo = data[0].email;
+        }
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(correo, { redirectTo: urlBaseApp() + 'index.html?reset=1' });
+        if (error) throw error;
+        est.style.color = '#4785A8';
+        est.innerHTML = '✓ Te enviamos un enlace a <b>' + correo.replace(/^(.{2}).*(@.*)$/, '$1•••$2') + '</b>. Ábrelo desde tu correo (revisa spam) y crea tu nueva contraseña.';
+        b.innerText = 'Enlace enviado ✓';
+        mostrarAlerta('Revisa tu correo: te enviamos el enlace para restablecer tu contraseña.', 'exito');
+      } catch (e) {
+        est.style.color = '#e74c3c';
+        est.textContent = 'No se pudo enviar: ' + ((e && e.message) || 'intenta de nuevo');
+        b.disabled = false; b.innerText = 'Enviar enlace';
+      }
+    });
+    function abrirNuevaClave() {
+      $('nc-clave1').value = ''; $('nc-clave2').value = '';
+      $('nc-estado').textContent = ''; $('nc-guardar').disabled = false; $('nc-guardar').innerText = 'Guardar contraseña';
+      pantallaInicio.classList.add('oculto'); modalLogin.classList.add('oculto'); modalRegistro.classList.add('oculto');
+      $('modal-nueva-clave').classList.remove('oculto');
+      setTimeout(() => $('nc-clave1').focus(), 80);
+    }
+    $('nc-cancelar').addEventListener('click', () => {
+      $('modal-nueva-clave').classList.add('oculto');
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      pantallaInicio.classList.remove('oculto');
+    });
+    $('nc-guardar').addEventListener('click', async () => {
+      const b = $('nc-guardar'), est = $('nc-estado');
+      const c1 = $('nc-clave1').value, c2 = $('nc-clave2').value;
+      if (c1.length < 6) { est.style.color = '#e74c3c'; est.textContent = 'La contraseña debe tener al menos 6 caracteres.'; return; }
+      if (c1 !== c2) { est.style.color = '#e74c3c'; est.textContent = 'Las contraseñas no coinciden.'; return; }
+      b.disabled = true; b.innerText = 'Guardando…'; est.style.color = 'var(--muted-text)'; est.textContent = 'Actualizando tu contraseña…';
+      try {
+        const { error } = await supabaseClient.auth.updateUser({ password: c1 });
+        if (error) throw error;
+        est.style.color = '#4785A8'; est.textContent = '✓ ¡Contraseña actualizada! Ya puedes iniciar sesión.';
+        try { await supabaseClient.auth.signOut(); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        mostrarAlerta('Contraseña actualizada. Inicia sesión con tu nueva contraseña.', 'exito');
+        setTimeout(() => { $('modal-nueva-clave').classList.add('oculto'); pantallaInicio.classList.remove('oculto'); }, 1400);
+      } catch (e) {
+        est.style.color = '#e74c3c';
+        est.textContent = 'No se pudo actualizar: ' + ((e && e.message) || 'abre de nuevo el enlace del correo');
+        b.disabled = false; b.innerText = 'Guardar contraseña';
+      }
+    });
+    function detectarRecuperacion() {
+      let qs = null, hash = '';
+      try { qs = new URLSearchParams(location.search); hash = location.hash || ''; } catch (e) { return; }
+      const esRecovery = /type=recovery/.test(hash) || (qs && qs.has('reset'));
+      if (!esRecovery) return;
+      try {
+        supabaseClient.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY' || ev === 'SIGNED_IN') abrirNuevaClave(); });
+      } catch (e) {}
+      setTimeout(async () => {
+        try { const { data } = await supabaseClient.auth.getSession(); if (data && data.session) abrirNuevaClave(); } catch (e) {}
+      }, 900);
+    }
     /* ================= PUENTE ENTRE PÁGINAS ================= */
     function guardarSesion(usuario) {
       try { localStorage.setItem(LLAVE_SESION, JSON.stringify(usuario)); }
@@ -1950,6 +2570,11 @@ if (errVehiculo) {
     }
     /* Si ya hay sesión activa, entra directo a la app */
     (function verificarSesionGuardada() {
+      /* En modo diagnóstico no saltamos a la app: el panel debe poder verse */
+      try {
+        const q = new URLSearchParams(location.search);
+        if (q.has('bio_check') || q.has('kyc') || q.has('reset') || /type=recovery/.test(location.hash || '') || q.has('verificationSessionId') || localStorage.getItem('bikar_kyc_sesion') || localStorage.getItem('bikar_bloqueo_rostro')) return;
+      } catch (e) {}
       const sesionGuardada = localStorage.getItem(LLAVE_SESION);
       if (!sesionGuardada) return;
       try {
@@ -1957,6 +2582,10 @@ if (errVehiculo) {
         if (usuarioActual) irAlApp();
       } catch (e) { console.error("Error al cargar sesión:", e); }
     })();
+    /* Apertura automática del diagnóstico: index.html?bio_check=1 */
+    try { if (new URLSearchParams(location.search).has('bio_check')) abrirBioCheck(); } catch (e) {}
+    try { iniciarRetornoKycSiAplica(); } catch (e) {}
+    try { detectarRecuperacion(); } catch (e) {}
   </script>
 </body>
 </html>
