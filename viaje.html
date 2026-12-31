@@ -1591,6 +1591,12 @@
       actualizarExtras(estado);
       pintarDetalleEnvio();
       pintarMetodoPago();
+      try {
+        if (String(viajeActual.metodo_pago || '').toLowerCase().indexOf('bikar') >= 0 && viajeActual.estado_pago === 'retenido') {
+          if (estado === 'terminado') { viajeActual.estado_pago = 'pagado'; db.rpc('bikar_billetera_confirmar_viaje', { p_viaje_id: String(viajeId) }).catch(() => {}); }
+          else if (estado === 'cancelado') { viajeActual.estado_pago = 'reembolsado'; db.rpc('bikar_billetera_liberar_viaje', { p_viaje_id: String(viajeId), p_motivo: 'cancelado' }).catch(() => {}); }
+        }
+      } catch (e) {}
     }
     /* ============================================================
        MÉTODO DE PAGO DEL VIAJE
@@ -1652,20 +1658,28 @@
       const tarifa = esc(formatoMoneda(tarifaDelViaje(v)));
       const esCond = (rolUsuario === 'conductor');
       $('pago-metodo').innerHTML = metodo
-        ? (metodo === 'bikar' ? SVG_TARJETA : (metodo === 'billetera' ? SVG_BILLETERA : SVG_EFECTIVO)) + '<span>' + (metodo === 'bikar' ? (esCond ? 'El pasajero pagó con: ' : 'Pagaste con: ') : (esCond ? 'El pasajero pagará con: ' : 'Elegiste: ')) + ETIQUETA_PAGO[metodo] + '</span>'
+        ? (metodo === 'bikar' ? SVG_TARJETA : (metodo === 'billetera' ? SVG_BILLETERA : SVG_EFECTIVO)) + '<span>' + (metodo === 'bikar' ? (esCond ? 'El pasajero paga con: ' : 'Pagas con: ') : (esCond ? 'El pasajero pagará con: ' : 'Elegiste: ')) + ETIQUETA_PAGO[metodo] + '</span>'
         : SVG_BILLETERA + '<span>Métodos de pago</span>';
       card.style.display = 'block';
       /* Billetera BIKAR: el viaje se pagó con el saldo BIKAR (Mercado Pago) desde app.html.
          Se refleja igual para pasajero y conductor, con o sin conductor asignado. */
       if (metodo === 'bikar') {
-        const pagado = String(v.estado_pago || '').toLowerCase() === 'pagado';
-        const chipsBikar = '<div class="pago-acepta"><span class="pago-acepta-label">' + (esCond ? 'Método del pasajero:' : 'Pagaste con:') + '</span>' +
-          '<span class="pago-chip">' + SVG_TARJETA + 'Billetera BIKAR · Mercado Pago</span>' +
-          (pagado ? '<span class="pago-chip">' + SVG.check + 'Pagado</span>' : '') +
-          '</div>';
-        const notaBikar = esCond
-          ? 'El pasajero pagó <b>' + tarifa + '</b> con su <b>Billetera BIKAR</b> (recargada con Mercado Pago). No cobres este viaje en efectivo: BIKAR te liquida el servicio.'
-          : 'Pagaste <b>' + tarifa + '</b> con tu <b>Billetera BIKAR</b> al solicitar el viaje. No pagues nada adicional al conductor: BIKAR se encarga de pagarle.';
+        const ep = String(v.estado_pago || '').toLowerCase();
+        const chipEp = ep === 'pagado' ? '<span class="pago-chip">' + SVG.check + 'Pagado</span>'
+          : ep === 'reembolsado' ? '<span class="pago-chip">' + SVG.check + 'Reembolsado</span>'
+          : '<span class="pago-chip">' + SVG.candado + 'Retenido</span>';
+        const chipsBikar = '<div class="pago-acepta"><span class="pago-acepta-label">' + (esCond ? 'Método del pasajero:' : 'Pagas con:') + '</span>' +
+          '<span class="pago-chip">' + SVG_TARJETA + 'Billetera BIKAR</span>' + chipEp + '</div>';
+        let notaBikar;
+        if (ep === 'pagado') notaBikar = esCond
+          ? 'Viaje finalizado: se acreditaron <b>' + tarifa + '</b> a tu <b>Billetera BIKAR</b> ✓ No cobres en efectivo.'
+          : 'Viaje finalizado y pagado con tu Billetera BIKAR. ¡Gracias por viajar!';
+        else if (ep === 'reembolsado') notaBikar = esCond
+          ? 'El viaje se canceló: la tarifa se devolvió al pasajero. No recibes este monto.'
+          : 'Cancelaste el viaje: <b>' + tarifa + '</b> volvieron a tu Billetera BIKAR ✓';
+        else notaBikar = esCond
+          ? 'BIKAR <b>retiene</b> <b>' + tarifa + '</b> del pasajero. Se te libera <b>al finalizar</b> el viaje; si el pasajero cancela, se le devuelve y no lo recibes.'
+          : 'Tu tarifa <b>' + tarifa + '</b> está <b>retenida</b>. Solo se cobra al <b>finalizar</b> el viaje; si cancelas, se te devuelve automáticamente.';
         pintarCuerpoPago(chipsBikar + '<p class="pago-nota">' + notaBikar + '</p>');
         return;
       }
@@ -2156,6 +2170,10 @@
       if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition((p) => { ultimaPos = p; }, () => {}, { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 });
     }
+    function urlSeguimiento(ver) {
+      const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+      return base + 'seguimiento.html?v=' + encodeURIComponent(viajeId) + '&ver=' + (ver || 'pasajero');
+    }
     function urlUbicacion(pos) {
       if (pos && pos.coords) return 'https://www.google.com/maps?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6);
       const v = viajeActual || {};
@@ -2173,8 +2191,10 @@
       if (c.calificacion) l.push('⭐ *Calificación:* ' + c.calificacion + (c.totalCalif ? ' (' + c.totalCalif + ' reseñas)' : ''));
       l.push('💰 *Tarifa:* ' + formatoMoneda(tarifaDelViaje(v)));
       if (v.distancia_km) l.push('📏 *Distancia:* ' + v.distancia_km + ' km');
-      if (pos) l.push('', '🛰️ *Mi ubicación actual:* ' + urlUbicacion(pos));
-      l.push('🗺️ *Ruta al destino:* ' + linkMaps.href);
+      if (v.pasajero_lat != null && v.pasajero_lon != null) l.push('🧍 *Mi posición ahora:* ' + Number(v.pasajero_lat).toFixed(5) + ', ' + Number(v.pasajero_lon).toFixed(5));
+      l.push('', '🔴 *MI UBICACIÓN EN TIEMPO REAL (mírame moverme en el mapa):*');
+      l.push(urlSeguimiento('pasajero'));
+      l.push('Cada vez que abras ese enlace verás mi posición actual al instante, mi punto de recogida y mi destino.');
       l.push('', '🕒 ' + new Date().toLocaleString('es-PE'));
       return l.join('\n');
     }
@@ -2552,6 +2572,8 @@
     let animId = null, revelando = false, revT0 = 0, revIdx = 0;
     let modoSeguir = false, mapaAmpliado = false, vistaAjustada = false, necesitaResize = true, scrollAntes = 0;
     let timerUbicPasajero = null, ultimaUbicRealtime = 0, ultimaEscrituraUbic = 0;
+    let faseRecogida = false, rutaDurSeg = null, marcadorPasajero = null, watchPasajero = null, ultimaEscPas = 0;
+    let desvioCount = 0, rerouteOrigen = null, recalculando = false, followInit = false, llegoAvisado = false;
     const DUR_MOVER = 2200, DUR_REVELAR = 1600;
     const reducirMov = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function cargarMapaViaje(cb) {
@@ -2592,7 +2614,14 @@
     /* ---------- Ruta real A → (paradas) → B ---------- */
     function puntosRutaViaje() {
       const v = viajeActual || {};
-      const o = coordenada(v.origen_lat, v.origen_lon != null ? v.origen_lon : v.origen_lng);
+      if (faseRecogida) {
+        const cond = coordenada(v.conductor_lat, v.conductor_lon);
+        const orig = coordenada(v.origen_lat, v.origen_lon != null ? v.origen_lon : v.origen_lng) || (v.origen_nombre ? String(v.origen_nombre) : null);
+        const desde = cond || orig;
+        if (!desde || !orig) return null;
+        return { origen: desde, destino: orig, paradas: [] };
+      }
+      const o = rerouteOrigen || coordenada(v.origen_lat, v.origen_lon != null ? v.origen_lon : v.origen_lng);
       const d = coordenada(v.destino_lat, v.destino_lon != null ? v.destino_lon : v.destino_lng);
       const origen = o || (v.origen_nombre ? String(v.origen_nombre) : null);
       const destino = d || (v.destino_nombre ? String(v.destino_nombre) : null);
@@ -2630,6 +2659,7 @@
                     (st.path || []).forEach((ll) => out.push({ lat: ll.lat(), lng: ll.lng() }));
                   });
                 });
+                try { rutaDurSeg = res.routes[0].legs[0].duration ? res.routes[0].legs[0].duration.value : null; } catch (eD) { rutaDurSeg = null; }
                 if (out.length < 2 && res.routes[0].overview_path) {
                   res.routes[0].overview_path.forEach((ll) => out.push({ lat: ll.lat(), lng: ll.lng() }));
                 }
@@ -2666,8 +2696,9 @@
     function asegurarRuta() {
       const pts = puntosRutaViaje();
       if (!pts) return Promise.resolve([]);
-      const key = JSON.stringify([pts.origen, pts.destino, pts.paradas]);
-      if (rutaPromesa && rutaKey === key && (rutaEsReal || Date.now() - rutaTs < 30000)) return rutaPromesa;
+      const key = JSON.stringify([faseRecogida ? 'R' : 'V', pts.origen, pts.destino, pts.paradas]);
+      const fresca = faseRecogida ? (Date.now() - rutaTs < 15000) : (rutaEsReal || Date.now() - rutaTs < 30000);
+      if (rutaPromesa && rutaKey === key && fresca) return rutaPromesa;
       rutaKey = key;
       rutaTs = Date.now();
       rutaEsReal = false;
@@ -2801,6 +2832,33 @@
       const el = $('mapa-viaje-meta');
       if (!el || !m || !(rutaTotalM > 0)) return;
       const falta = Math.max(0, rutaTotalM - m.acum);
+      if (faseRecogida) {
+        const frac = Math.max(0, Math.min(1, 1 - m.acum / rutaTotalM));
+        const segTotal = rutaDurSeg || (rutaTotalM / (25000 / 3600));
+        const min = Math.max(1, Math.round(segTotal * frac / 60));
+        const cerca = Math.max(0, Math.round(falta));
+        const info = $('mapa-viaje') ? $('mapa-viaje').querySelector('.mapa-viaje-info') : null;
+        if (cerca <= 45) {
+          el.textContent = '🚗 ¡Tu conductor YA LLEGÓ! Te espera en el punto de recogida';
+          el.style.display = 'inline-flex';
+          if (info) info.innerHTML = '<span class="punto-live"></span> Tu conductor te espera';
+          if (!llegoAvisado) {
+            llegoAvisado = true;
+            try { sonidoBikar(1); } catch (eS) {}
+            mostrarToast('🚗 ¡Tu conductor llegó! Ya te espera en el punto de recogida');
+            try { if (navigator.vibrate) navigator.vibrate([220, 90, 220, 90, 320]); } catch (eV) {}
+            try { notificarSistema('🚗 Tu conductor llegó', 'Ya está en el punto de recogida. Sube al vehículo y dile tu PIN.', { tag: 'bikar-llegada-' + viajeId, forzar: false }); } catch (eN) {}
+            const sd = $('status-desc'); if (sd) sd.textContent = '¡Tu conductor YA LLEGÓ al punto de recogida! Acércate al vehículo y dile tu PIN de seguridad.';
+          }
+        } else {
+          const distTxt = cerca >= 1000 ? (cerca / 1000).toFixed(1) + ' km' : cerca + ' m';
+          el.textContent = 'Llega en ~' + min + ' min · a ' + distTxt + ' de ti';
+          el.style.display = 'inline-flex';
+          if (info) info.innerHTML = '<span class="punto-live"></span> Tu conductor va en camino';
+          if (cerca > 90) llegoAvisado = false;
+        }
+        return;
+      }
       const pct = Math.max(0, Math.min(100, Math.round((m.acum / rutaTotalM) * 100)));
       el.textContent = falta < 40
         ? 'Llegando al destino'
@@ -2852,6 +2910,19 @@
       const destino = (m && m.dist <= 45) ? { lat: m.lat, lng: m.lng } : ultimaPosReal;
       moverVehiculo(destino);
       aplicarProgreso(m);
+      if (!faseRecogida && m && !recalculando) {
+        if (m.dist > 70) desvioCount++; else desvioCount = 0;
+        if (desvioCount >= 2) {
+          recalculando = true; desvioCount = 0;
+          rerouteOrigen = { lat: punto.lat, lng: punto.lng };
+          rutaPromesa = null; rutaKey = '';
+          const el = $('mapa-viaje-meta'); if (el) { el.textContent = 'Recalculando ruta…'; el.style.display = 'inline-flex'; }
+          asegurarRuta().then((r) => {
+            recalculando = false;
+            if (r && r.length > 1) { dibujarRutaCompleta(r); refrescarProgreso(); }
+          }).catch(() => { recalculando = false; });
+        }
+      }
     }
     /* ---------- Animación (vehículo, trazado inicial, brillo que fluye, pulso) ---------- */
     function iniciarAnimacionMapa() {
@@ -2979,19 +3050,28 @@
       const cont = $('mapa-viaje');
       if (!cont) return;
       const estado = String((viajeActual && viajeActual.estado) || '').toLowerCase();
-      const activo = estado === 'en_progreso';
+      const esPas = rolUsuario !== 'conductor';
+      faseRecogida = esPas && (estado === 'aceptado' || estado === 'en_camino');
+      const activo = estado === 'en_progreso' || faseRecogida;
       cont.classList.toggle('oculto', !activo);
+      if (rolUsuario === 'conductor') iniciarUbicacionConductor();
       if (!activo) {
-        detenerUbicacionConductor();
+        if (['solicitado','terminado','cancelado'].indexOf(estado) >= 0) detenerUbicacionConductor();
         detenerSeguimientoPasajero();
+        detenerUbicacionPasajero();
         detenerAnimacionMapa();
         if (mapaAmpliado) alternarAmpliado(false);
         vistaAjustada = false;
         necesitaResize = true;
         return;
       }
-      iniciarUbicacionConductor();
+      const info = cont.querySelector('.mapa-viaje-info');
+      if (info) info.innerHTML = faseRecogida ? '<span class="punto-live"></span> Tu conductor va en camino' : '<span class="punto-live"></span> En vivo';
       iniciarSeguimientoPasajero();
+      if (estado === 'en_progreso' && !followInit) { followInit = true; setTimeout(() => { try { establecerModoSeguir(true, true); if (mapaViaje) mapaViaje.setZoom(17); } catch (e) {} }, 600); }
+      if (estado !== 'en_progreso') followInit = false;
+      if (esPas && ['aceptado','en_camino','en_progreso'].indexOf(estado) >= 0) iniciarUbicacionPasajero(); else detenerUbicacionPasajero();
+      if (viajeActual && viajeActual.pasajero_lat != null) actualizarMarcadorPasajero(coordenada(viajeActual.pasajero_lat, viajeActual.pasajero_lon));
       cargarMapaViaje(() => {
         if (cont.classList.contains('oculto')) return;
         if (!mapaViaje) crearMapaViaje(puntoDelViaje());
@@ -3022,7 +3102,9 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mapaAmpliado) alternarAmpliado(false); });
     /* ---------- Ubicación real del conductor (se guarda en la tabla viajes) ---------- */
     function iniciarUbicacionConductor() {
+      const estC = String((viajeActual && viajeActual.estado) || '').toLowerCase();
       if (rolUsuario !== 'conductor' || !db || !viajeId || geoWatch != null) return;
+      if (['aceptado','en_camino','en_progreso'].indexOf(estC) < 0) return;
       if (!navigator.geolocation) return;
       geoWatch = navigator.geolocation.watchPosition(async (pos) => {
         const lat = pos.coords.latitude, lng = pos.coords.longitude;
@@ -3051,7 +3133,7 @@
       timerUbicPasajero = setInterval(async () => {
         if (document.hidden || Date.now() - ultimaUbicRealtime < 6000) return;
         try {
-          const r = await db.from('viajes').select('estado,conductor_lat,conductor_lon,conductor_ubicacion_en').eq('id', viajeId).maybeSingle();
+          const r = await db.from('viajes').select('estado,conductor_lat,conductor_lon,conductor_ubicacion_en,pasajero_lat,pasajero_lon').eq('id', viajeId).maybeSingle();
           const d = r && !r.error ? r.data : null;
           if (!d || !viajeActual) return;
           if (String(d.estado || '').toLowerCase() !== String(viajeActual.estado || '').toLowerCase()) { obtenerDatosViaje(true); return; }
@@ -3060,6 +3142,7 @@
             viajeActual.conductor_lat = d.conductor_lat;
             viajeActual.conductor_lon = d.conductor_lon;
             if (d.conductor_ubicacion_en != null) viajeActual.conductor_ubicacion_en = d.conductor_ubicacion_en;
+            if (d.pasajero_lat != null) { viajeActual.pasajero_lat = d.pasajero_lat; viajeActual.pasajero_lon = d.pasajero_lon; actualizarMarcadorPasajero(coordenada(d.pasajero_lat, d.pasajero_lon)); }
             renderMapaViaje();
           }
         } catch (e) {}
@@ -3068,12 +3151,38 @@
     function detenerSeguimientoPasajero() {
       if (timerUbicPasajero) { clearInterval(timerUbicPasajero); timerUbicPasajero = null; }
     }
+    /* ---- Pasajero en el mapa: posición propia en vivo + difusión al conductor ---- */
+    function actualizarMarcadorPasajero(pos) {
+      if (!mapaViaje || !pos) return;
+      if (!marcadorPasajero) {
+        marcadorPasajero = new google.maps.Marker({ map: mapaViaje, position: pos, title: 'Pasajero', zIndex: 29,
+          icon: Object.assign({}, iconoBadgeViaje('origen'), { scaledSize: new google.maps.Size(34, 44), anchor: new google.maps.Point(17, 42) }) });
+      } else marcadorPasajero.setPosition(pos);
+    }
+    function iniciarUbicacionPasajero() {
+      if (rolUsuario === 'conductor' || watchPasajero != null || !navigator.geolocation) return;
+      const estP = String((viajeActual && viajeActual.estado) || '').toLowerCase();
+      if (['aceptado','en_camino','en_progreso'].indexOf(estP) < 0) return;
+      watchPasajero = navigator.geolocation.watchPosition(async (p) => {
+        const lat = p.coords.latitude, lng = p.coords.longitude;
+        actualizarMarcadorPasajero({ lat, lng });
+        const ahora = Date.now();
+        if (ahora - ultimaEscPas < 3000 || !db) return;
+        ultimaEscPas = ahora;
+        try { await db.from('viajes').update({ pasajero_lat: lat, pasajero_lon: lng, pasajero_ubicacion_en: new Date().toISOString() }).eq('id', viajeId); } catch (e) {}
+      }, () => {}, { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 });
+    }
+    function detenerUbicacionPasajero() {
+      if (watchPasajero != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(watchPasajero); } catch (e) {} }
+      watchPasajero = null;
+      if (marcadorPasajero) { try { marcadorPasajero.setMap(null); } catch (e) {} marcadorPasajero = null; }
+    }
     /* ============================================================
        TIEMPO REAL
        ============================================================ */
     /* Un cambio es «solo de ubicación» cuando únicamente varían las columnas de posición del conductor */
     function soloCambioUbicacion(nuevo, previo) {
-      const UBIC = ['conductor_lat', 'conductor_lon', 'conductor_ubicacion_en'];
+      const UBIC = ['conductor_lat', 'conductor_lon', 'conductor_ubicacion_en', 'pasajero_lat', 'pasajero_lon', 'pasajero_ubicacion_en'];
       if (!nuevo || !previo || nuevo.id == null) return false;
       const claves = Object.keys(nuevo);
       let hayUbic = false;
